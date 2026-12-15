@@ -4,7 +4,12 @@ import type { FormularyDrug } from "./meds";
 import type { Pharmacy } from "./pharmacy";
 
 export const formulary = medData.drugs as FormularyDrug[];
-export const pharmacies = pharmData.pharmacies as Pharmacy[];
+/** Pharmacies a patient fills at: Austin, TX, pharmacy taxonomies other than long-term care, institutional, infusion and mail order. */
+const RETAIL = /^Pharmacy(, (Community\/Retail|Clinic|Specialty|Compounding) Pharmacy)?$/;
+export const pharmacies = (pharmData.pharmacies as (Pharmacy & { city: string; state: string; taxonomy: string })[]).filter(
+  (p) => p.city === "AUSTIN" && p.state === "TX" && RETAIL.test(p.taxonomy),
+) as Pharmacy[];
+export const registryPulled = pharmData.pharmacies.length;
 export const referenceMeta = {
   medications: { source: medData.source, fetched: medData.fetched },
   pharmacies: { source: pharmData.source, fetched: pharmData.fetched },

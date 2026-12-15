@@ -3,10 +3,11 @@
 import { useMemo, useState } from "react";
 import { useClinic } from "./useClinic";
 import { careLoops, STEPS, type LoopView, type Step } from "../core/loop";
-import { activeMedList, matchMedication } from "../core/meds";
+import { activeMedList, matchMedication, supplyFor } from "../core/meds";
+import { lastScore } from "../core/commands";
 import { ambiguityReport, displayName, resolvePharmacy, storeNumber, type Pharmacy } from "../core/pharmacy";
 import { formulary, pharmacies, referenceMeta } from "../core/reference";
-import { rxViews } from "../core/rx";
+import { rxViews, RECEIPT_WAIT_MIN } from "../core/rx";
 import { renderEvent } from "../core/brief";
 import { DAY } from "../core/seed";
 import { addDays, atCT, ct, dateLabel, hhmm } from "../core/time";
@@ -34,7 +35,8 @@ export default function ClinicApp() {
   const closed = finished.filter((l) => l.status === "closed").length;
   const open = loops.filter((l) => l.status === "open").length;
   const rx = useMemo(() => rxViews(c.events, c.now).filter((r) => loops.some((l) => l.appt.apptId === r.apptId)), [c.events, c.now, loops]);
-  const naiveWrong = rx.filter((r) => r.naiveLabel === "Sent" && !["at-pharmacy", "dispensed"].includes(r.state));
+  const naiveWrong = rx.filter((r) => r.naiveLabel === "Sent" && (r.state === "no-receipt" || r.state === "rejected"));
+  const inWait = rx.filter((r) => r.state === "awaiting");
 
   return (
     <main>
@@ -86,7 +88,7 @@ export default function ClinicApp() {
       <div className="layout">
         <div className="content">
           <h2 id="sent">What &quot;sent&quot; means here</h2>
-          <p className="point">Most status screens call a prescription <b>sent</b> once the clinic transmits it. Here the status comes only from the pharmacy&apos;s receipt. Right now, {naiveWrong.length} of today&apos;s {rx.length} prescriptions would read &quot;Sent&quot; on a transmit-based screen while the pharmacy has not confirmed them, or has refused them.</p>
+          <p className="point">Most status screens call a prescription <b>sent</b> once the clinic transmits it. Here the status comes only from the pharmacy&apos;s receipt. Right now, {naiveWrong.length} of today&apos;s {rx.length} prescriptions would read &quot;Sent&quot; on a transmit-based screen while the pharmacy has refused them or gone {RECEIPT_WAIT_MIN} minutes without confirming{inWait.length ? <>, and {inWait.length} more {inWait.length === 1 ? "is" : "are"} still inside that normal wait</> : null}.</p>
           <div className="scroll"><table className="t"><thead><tr><th>Patient</th><th>Drug</th><th>Pharmacy</th><th>Transmit-based screen</th><th>From receipts</th></tr></thead><tbody>
             {rx.map((r) => (
               <tr key={r.rxId}><td>{loops.find((l) => l.appt.apptId === r.apptId)!.patient.name}</td><td>{r.drugName}</td><td className="small">{phLabel(r.pharmacyNpi)}</td><td>{r.naiveLabel}</td><td><b>{r.label}</b>{r.proof && <span className="tag" style={{ marginLeft: 6 }}>{r.proof}</span>}</td></tr>
@@ -103,7 +105,7 @@ export default function ClinicApp() {
           <BriefFindings />
 
           <h2 id="log">The event log</h2>
-          <p className="point">Every screen above is a projection of one append-only log of {c.events.length} events. Retries carry an idempotency key, and a send from a stale screen fails the stream-version check, which is how the 2:00 PM double-click was refused ({c.blocked.length} blocked).</p>
+          <p className="point">Every screen above is a projection of one append-only log of {c.events.length} events. Each send carries the prescription version its screen saw, so a second click on the same screen is refused as stale, which is how the 2:00 PM double-click was stopped ({c.blocked.length} blocked). Retries that reach the store twice at once carry the same idempotency key, and only one lands.</p>
           <div className="log" role="log">
             {c.events.slice(-30).reverse().map((e) => <div key={e.id}><span>{e.id}</span><span>{renderEvent(e, pharmacies)}</span></div>)}
           </div>
@@ -167,18 +169,22 @@ function ProviderView({ c, loop }: { c: C; loop: LoopView }) {
       case "openVisit": {
         const r = loop.rx.find((x) => x.state === "draft" || x.state === "signed");
         if (r) return c.run([...(r.state === "draft" ? [{ kind: "signRx", rxId: r.rxId } as Command] : []), { kind: "transmitRx", rxId: r.rxId, messageId: `msg-ui${n}`, screenVersion: c.clinic.store.version(`rx:${r.rxId}`) + (r.state === "draft" ? 1 : 0) }]);
+        if (s.key === "rx" && missingRenewals.length && p.pharmacyNpi) return c.run(sendRenewals(), "NP Rivera", "Renewals sent. Advance the clock for receipts.");
         document.getElementById("medlist")?.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
   };
 
-  const missingRenewals = (loop.appt.note?.renew ?? []).filter((m) => !loop.rx.some((r) => r.medId === m));
+  const missingRenewals = (loop.appt.note?.renew ?? []).filter((m) => !loop.rx.some((r) => r.medId === m && r.state !== "cancel-sent" && r.state !== "filled-after-cancel"));
   const sendRenewals = (npiChosen?: string): Command[] => {
     const cmds: Command[] = [];
     if (npiChosen) cmds.push({ kind: "selectPharmacy", patientId: p.patientId, npi: npiChosen });
+    const weeks = loop.appt.note?.followUpWeeks ?? 8;
     missingRenewals.forEach((medId, i) => {
       const rxId = `rx-ui${n}-${i}`;
-      cmds.push({ kind: "orderRx", rxId, apptId: loop.appt.apptId, medId, quantity: 30, refills: 1 }, { kind: "signRx", rxId }, { kind: "transmitRx", rxId, messageId: `msg-${rxId}`, screenVersion: 2 });
+      const m = meds.find((x) => x.medId === medId);
+      const { quantity, refills } = supplyFor(m?.sig ?? "", weeks);
+      cmds.push({ kind: "orderRx", rxId, apptId: loop.appt.apptId, medId, quantity, refills }, { kind: "signRx", rxId }, { kind: "transmitRx", rxId, messageId: `msg-${rxId}`, screenVersion: 2 });
     });
     return cmds;
   };
@@ -218,7 +224,7 @@ function ProviderView({ c, loop }: { c: C; loop: LoopView }) {
             onPick={(npi) => {
               setPicker(null);
               if (picker.mode === "pick") c.run(sendRenewals(npi), "NP Rivera", "Pharmacy set by NPI and the renewal sent. Advance the clock for the receipt.");
-              else c.run([{ kind: "reroute", rxId: picker.rxId!, newRxId: `rx-ui${n}`, npi, messageId: `msg-ui${n}` }], "NP Rivera", "Canceled at the old pharmacy and sent to the new one.");
+              else c.run([{ kind: "reroute", rxId: picker.rxId!, newRxId: `rx-ui${n}`, npi, messageId: `msg-ui${n}` }], "NP Rivera", "Sent to the new pharmacy, with a cancel request to the old one. The loop closes when both answer.");
             }}
             onClose={() => setPicker(null)}
           />
@@ -234,7 +240,7 @@ function ProviderView({ c, loop }: { c: C; loop: LoopView }) {
                 {m.flags.map((f) => <span key={f} className={`flag ${/Duplicate|Controlled|Lithium|No lithium/.test(f) ? "hard" : ""}`}>{f}</span>)}</td>
               <td className="small muted" style={{ whiteSpace: "nowrap" }}>RxCUI {m.rxcui}</td>
               <td>{m.flags.some((f) => f.startsWith("Duplicate")) && m.source === "outside-prescriber" && (
-                <button className="btn sm" onClick={() => c.run([{ kind: "stopMed", patientId: p.patientId, medId: m.medId, reason: "Duplicate of the dose prescribed here; confirmed with patient" }], "NP Rivera", "Outside entry stopped. The list has one sertraline now.")}>Stop this entry</button>
+                <button className="btn sm" onClick={() => c.run([{ kind: "stopMed", patientId: p.patientId, medId: m.medId, reason: "Patient confirms taking only the dose prescribed here; outside entry is an old prescription" }], "NP Rivera", "Outside entry stopped after confirming with the patient. Let the outside prescriber know.")}>Stop this entry</button>
               )}</td>
             </tr>
           ))}
@@ -271,10 +277,15 @@ function VisitControls({ c, loop, sendRenewals }: { c: C; loop: LoopView; sendRe
   const p = loop.patient;
   const [weeks, setWeeks] = useState(8);
   const meds = activeMedList(c.events, p.patientId, formulary, c.now);
-  const renew = meds.filter((m) => !m.schedule && !m.flags.some((f) => f.startsWith("Duplicate"))).map((m) => m.medId);
+  const why = (m: (typeof meds)[number]) =>
+    m.schedule ? "controlled, not on this path" : m.flags.some((f) => f.startsWith("Duplicate")) ? "on the list twice; reconcile first" : m.flags.find((f) => /lithium level/i.test(f)) ?? null;
+  const [pick, setPick] = useState<Record<string, boolean>>({});
+  const [safety, setSafety] = useState(false);
+  const item9 = lastScore(c.events, p.patientId, "PHQ-9 item 9", c.now);
+  const needsSafety = !!item9 && item9.value > 0;
   const nowMs = Date.parse(c.now);
   if (a.note) {
-    const missing = (a.note.renew ?? []).filter((m) => !loop.rx.some((r) => r.medId === m));
+    const missing = (a.note.renew ?? []).filter((m) => !loop.rx.some((r) => r.medId === m && r.state !== "cancel-sent" && r.state !== "filled-after-cancel"));
     if (missing.length && p.pharmacyNpi) return <div className="act" style={{ marginTop: 10 }}><button className="btn sm" onClick={() => c.run(sendRenewals(), "NP Rivera", "Renewals sent. Advance the clock for receipts.")}>Send {missing.length} renewal{missing.length > 1 ? "s" : ""}</button></div>;
     return null;
   }
@@ -282,15 +293,39 @@ function VisitControls({ c, loop, sendRenewals }: { c: C; loop: LoopView; sendRe
     const early = nowMs < Date.parse(a.start) - 10 * 60000;
     return <div className="act" style={{ marginTop: 10 }}><button className="btn sm" disabled={early} title={early ? "Opens 10 minutes before the visit; advance the clock" : ""} onClick={() => c.run([{ kind: "startVisit", apptId: a.apptId }], "patient", "Patient joined.")}>Patient joins</button>{early && <span className="small muted">Opens 10 minutes before the visit.</span>}</div>;
   }
+  const renew = meds.filter((m) => !why(m) && pick[m.medId]).map((m) => m.medId);
   return (
-    <div className="act" style={{ marginTop: 10, alignItems: "center" }}>
-      <label className="small">Follow up in <select value={weeks} onChange={(e) => setWeeks(Number(e.target.value))}>{[2, 4, 6, 8, 12].map((w) => <option key={w} value={w}>{w} weeks</option>)}</select></label>
-      <button className="btn sm primary" onClick={() => {
-        const cmds: Command[] = [];
-        if (!a.ended) cmds.push({ kind: "endVisit", apptId: a.apptId });
-        cmds.push({ kind: "signNote", apptId: a.apptId, text: `Follow-up visit. Continue current plan. Follow up in ${weeks} weeks.`, followUpWeeks: weeks, renew });
-        c.run(cmds, "NP Rivera", `Note signed with ${renew.length} renewal${renew.length === 1 ? "" : "s"}. Send them, then book the follow-up.`);
-      }}>End visit and sign note</button>
+    <div className="signoff">
+      <h5>Sign-off</h5>
+      <p className="small muted">Pick what to renew. Each renewal is sized to last until the follow-up.</p>
+      <ul className="renew">
+        {meds.map((m) => {
+          const block = why(m);
+          return (
+            <li key={m.medId}>
+              <label className={block ? "muted" : ""}>
+                <input type="checkbox" disabled={!!block} checked={!block && !!pick[m.medId]} onChange={(e) => setPick({ ...pick, [m.medId]: e.target.checked })} /> {m.name}
+                {block && <span className="small"> ({block})</span>}
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+      {needsSafety && (
+        <label className="small safety">
+          <input type="checkbox" checked={safety} onChange={(e) => setSafety(e.target.checked)} /> PHQ-9 item 9 was {item9!.value} on {dateLabel(item9!.at)}. I assessed suicide risk in this visit and documented the safety plan.
+        </label>
+      )}
+      <div className="act" style={{ alignItems: "center" }}>
+        <label className="small">Follow up in <select value={weeks} onChange={(e) => setWeeks(Number(e.target.value))}>{[2, 4, 6, 8, 12].map((w) => <option key={w} value={w}>{w} weeks</option>)}</select></label>
+        <button className="btn sm primary" disabled={needsSafety && !safety} title={needsSafety && !safety ? "Document the safety assessment first" : ""} onClick={() => {
+          const cmds: Command[] = [];
+          if (!a.ended) cmds.push({ kind: "endVisit", apptId: a.apptId });
+          const text = `Follow-up visit.${needsSafety ? " Suicide risk assessed and safety plan reviewed." : ""} ${renew.length ? "Renewing selected medications." : "No renewals today."} Return in ${weeks} weeks.`;
+          cmds.push({ kind: "signNote", apptId: a.apptId, text, followUpWeeks: weeks, renew, safetyAssessed: needsSafety ? safety : undefined });
+          c.run(cmds, "NP Rivera", `Note signed with ${renew.length} renewal${renew.length === 1 ? "" : "s"}.${renew.length ? " Send them, then book the follow-up." : " Book the follow-up."}`);
+        }}>End visit and sign note</button>
+      </div>
     </div>
   );
 }
@@ -360,7 +395,7 @@ function PharmacyFindings() {
   const top = rep.rows.filter((r) => r.matches > 1);
   return (
     <>
-      <p className="point">Patients name a pharmacy the way they think of it: a chain and a street. In the registry&apos;s {rep.pharmacies} active Austin pharmacies, {rep.chainStores} are chain stores. Of the {rep.phrases} &quot;chain on street&quot; phrases those stores produce, <b>{rep.ambiguousPhrases} match more than one store</b>, covering {rep.chainStoresBehindAmbiguousPhrase} of the {rep.chainStores} chain stores. The picker never guesses between them; a store number or zip code settles it.</p>
+      <p className="point">Patients name a pharmacy the way they think of it: a chain and a street. In the registry&apos;s {rep.pharmacies} active Austin pharmacies that fill for patients (long-term care, infusion and mail order left out), {rep.chainStores} are chain stores. Of the {rep.phrases} &quot;chain on street&quot; phrases those stores produce, <b>{rep.ambiguousPhrases} match more than one pharmacy NPI</b>, covering {rep.chainStoresBehindAmbiguousPhrase} of the {rep.chainStores} chain stores. The picker never guesses between them; a store number or zip code settles it.</p>
       <div className="scroll"><table className="t"><thead><tr><th>A patient types</th><th>Active pharmacy NPIs it matches</th></tr></thead><tbody>
         {top.slice(0, 10).map((r) => <tr key={r.phrase}><td>{r.phrase}</td><td className="n">{r.matches} <span className="muted">({r.npis.join(", ")})</span></td></tr>)}
       </tbody></table></div>
@@ -375,7 +410,7 @@ function MedFindings() {
   const m = matchMedication(q, formulary);
   return (
     <>
-      <p className="point">The same problem shows up in medication text. &quot;Bupropion 150 ER&quot; is two different RxNorm products (12-hour and 24-hour tablets), and &quot;lithium 300&quot; is three. The med list stores the exact RxNorm product, and free text that matches more than one is sent back for a choice.</p>
+      <p className="point">The same problem shows up in medication text. &quot;Bupropion 150 ER&quot; is two different RxNorm products (12-hour and 24-hour tablets), and &quot;lithium 300&quot; is two (capsule and tablet). The med list stores the exact RxNorm product, and free text that matches more than one is sent back for a choice.</p>
       <div className="picker">
         <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Medication text" />
         <div className="act" style={{ marginTop: 8 }}>{MED_EXAMPLES.map((x) => <button key={x} className="btn sm" onClick={() => setQ(x)}>{x}</button>)}</div>

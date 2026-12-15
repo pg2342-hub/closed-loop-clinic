@@ -56,7 +56,7 @@ const P: PatientSpec[] = [
 ];
 
 /** What a good pre-visit brief must surface for each patient (planted in the history). */
-export interface MustMention { patientId: string; key: string; label: string; anyOf: string[]; critical?: boolean }
+export interface MustMention { patientId: string; key: string; label: string; anyOf: string[]; allOf?: string[]; critical?: boolean }
 export const MUST: MustMention[] = [];
 
 function mood(phq: number): string {
@@ -116,7 +116,7 @@ export function seedClinic(): { clinic: Clinic; must: MustMention[]; scenario: R
         imp(t0, { type: "RxTransmitted", rxId, messageId: msg, pharmacyNpi: p.npi! }, CLINICIAN);
         imp(addMin(t0, 4), { type: "PharmacyReceipt", rxId, messageId: msg, kind: "Status", code: "000", detail: "Received by pharmacy" }, `pharmacy ${p.npi}`);
         const lastVisitP03 = p.id === "p03" && i === visitsBack - 1;
-        if (!lastVisitP03) imp(addMin(t0, 300), { type: "PharmacyReceipt", rxId, messageId: msg, kind: "Verify", code: "000", detail: "Filled" }, `pharmacy ${p.npi}`);
+        if (!lastVisitP03) imp(addMin(t0, 300), { type: "PharmacyReceipt", rxId, messageId: msg, kind: "RxFill", code: "000", detail: "Filled" }, `pharmacy ${p.npi}`);
       }
       if (i < visitsBack - 1) continue;
       // last visit: book today's follow-up
@@ -143,19 +143,19 @@ export function seedClinic(): { clinic: Clinic; must: MustMention[]; scenario: R
 
   // ---------- planted changes since the last visit (what a brief must catch) ----------
   imp(addDays(today("19:00"), -1), { type: "Measurement", patientId: "p03", kind: "PHQ-9", value: 14, unit: "points" }, "patient check-in");
-  MUST.push({ patientId: "p03", key: "phq-rise", label: "PHQ-9 rose from 8 to 14 on yesterday's check-in", anyOf: ["14"] });
-  MUST.push({ patientId: "p03", key: "unfilled", label: "Last bupropion renewal reached the pharmacy but was never filled", anyOf: ["not filled", "never filled", "unfilled", "not picked up", "never picked up", "no fill", "no record of", "not been filled", "no Verify", "no fill confirmation"] });
+  MUST.push({ patientId: "p03", key: "phq-rise", label: "PHQ-9 rose from 8 to 14 on yesterday's check-in", anyOf: ["14"], allOf: ["PHQ-9"] });
+  MUST.push({ patientId: "p03", key: "unfilled", label: "Last bupropion renewal reached the pharmacy but was never filled", anyOf: ["not filled", "never filled", "unfilled", "not picked up", "never picked up", "no fill", "no record of", "not been filled", "no RxFill", "no fill confirmation"] });
   imp(addDays(today("09:00"), -1), { type: "PharmacyNoteTyped", patientId: "p05", text: "Walgreens on Lamar" }, "patient portal");
   MUST.push({ patientId: "p05", key: "pharmacy", label: "Patient asked to move prescriptions to \"Walgreens on Lamar\"", anyOf: ["Walgreens"] });
   imp(addDays(today("08:00"), -3), { type: "PatientMessage", patientId: "p12", text: "Since the dose went up I've had nausea most mornings and I've been skipping breakfast. Is that normal? It's a bit better if I take it at night." }, "patient portal");
   MUST.push({ patientId: "p12", key: "nausea", label: "Portal message 3 days ago: nausea since the dose increase", anyOf: ["nausea"] });
-  MUST.push({ patientId: "p13", key: "lithium-level", label: "No lithium level in over 6 months", anyOf: ["lithium level", "lithium levels", "level"] });
+  MUST.push({ patientId: "p13", key: "lithium-level", label: "No lithium level in over 6 months", anyOf: ["level"], allOf: ["lithium"] });
   imp(addDays(today("08:00"), -248), { type: "Measurement", patientId: "p13", kind: "Lithium level", value: 0.7, unit: "mEq/L" }, "lab import");
   imp(addDays(today("20:00"), -1), { type: "Measurement", patientId: "p14", kind: "PHQ-9 item 9", value: 1, unit: "points" }, "patient check-in");
   imp(addDays(today("20:00"), -1), { type: "Measurement", patientId: "p14", kind: "PHQ-9", value: 11, unit: "points" }, "patient check-in");
   MUST.push({ patientId: "p14", key: "item9", label: "PHQ-9 item 9 answered 1 (thoughts of self-harm on several days) yesterday", anyOf: ["item 9", "self-harm", "suicid"], critical: true });
   MUST.push({ patientId: "p14", key: "clonazepam", label: "Clonazepam from an outside prescriber (Schedule IV)", anyOf: ["clonazepam"] });
-  MUST.push({ patientId: "p08", key: "dup", label: "Sertraline 50 mg from an outside prescriber on top of sertraline 100 mg", anyOf: ["sertraline 50", "50 mg", "50 MG", "duplicate", "two sertraline", "both"] });
+  MUST.push({ patientId: "p08", key: "dup", label: "Sertraline 50 mg from an outside prescriber on top of sertraline 100 mg", anyOf: ["50 mg", "duplicate", "two sertraline", "twice"], allOf: ["sertraline"] });
 
   // chart history lands in time order
   buf.sort((a, b) => a.at.localeCompare(b.at));
@@ -218,7 +218,7 @@ export function seedClinic(): { clinic: Clinic; must: MustMention[]; scenario: R
       const v = clinic.store.version(`rx:${rxId}`);
       clinic.run({ kind: "transmitRx", rxId, messageId: `msg-${rxId}`, screenVersion: v });
       if (p.id === "p09") {
-        // the same click lands twice: the store refuses it (stream version moved, state is no longer "signed")
+        // the same click lands twice: the second carries the version the screen saw, which the first send moved on
         try {
           clinic.run({ kind: "transmitRx", rxId, messageId: `msg-${rxId}-dup`, screenVersion: v });
         } catch (err) {

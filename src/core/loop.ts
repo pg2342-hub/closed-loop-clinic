@@ -139,14 +139,15 @@ export function careLoops(events: ClinicEvent[], now: string, formulary: Formula
     const dups = meds.filter((m) => m.flags.some((f) => f.startsWith("Duplicate")));
     if (dups.length) {
       steps.push({ key: "meds", state: a.ended ? "open" : "pending", text: `${dups[0].ingredient} is on the list ${dups.length} times`, fallback: "Reconcile by phone with the outside prescriber", fix: { action: "openVisit", label: "Reconcile the list" }, proof: dups[0].recordedEvent });
-    } else steps.push({ key: "meds", state: a.ended ? "done" : "pending", text: `${meds.length} active, no duplicates` });
+    } else steps.push({ key: "meds", state: a.ended ? "done" : "pending", text: `${meds.length} active, no duplicates`, proof: a.ended && a.note ? a.note.id : undefined });
 
     // rx
     const mine = rx.filter((r) => r.apptId === a.apptId && r.state !== "canceled");
     const renew = a.note?.renew ?? [];
-    const missing = renew.filter((medId) => !mine.some((r) => r.medId === medId));
-    const bad = mine.filter((r) => r.state === "no-receipt" || r.state === "rejected" || r.state === "draft" || r.state === "signed");
-    const waiting = mine.filter((r) => r.state === "awaiting");
+    const missing = renew.filter((medId) => !mine.some((r) => r.medId === medId && r.state !== "cancel-sent" && r.state !== "filled-after-cancel"));
+    const live = mine.filter((r) => r.state !== "cancel-sent" && r.state !== "filled-after-cancel");
+    const bad = mine.filter((r) => r.needsAction);
+    const waiting = mine.filter((r) => r.state === "awaiting" || (r.state === "cancel-sent" && !r.needsAction));
     if (!a.note) steps.push({ key: "rx", state: "pending", text: "No renewals yet" });
     else if (missing.length && !p.pharmacyNpi) {
       const r = p.pharmacyText ? resolvePharmacy(p.pharmacyText, pharmacies) : null;
@@ -154,10 +155,15 @@ export function careLoops(events: ClinicEvent[], now: string, formulary: Formula
     } else if (missing.length) steps.push({ key: "rx", state: "open", text: `${missing.length} renewal in the note was never ordered`, fallback: "Patient calls in when the bottle runs out", fix: { action: "openVisit", label: "Order it" } });
     else if (bad.length) {
       const r = bad[0];
-      const fix = r.state === "rejected" ? { action: "reroute", label: "Send to another pharmacy", ref: r.rxId } : r.state === "no-receipt" ? { action: "resend", label: "Resend and watch for receipt", ref: r.rxId } : { action: "openVisit", label: "Sign and send", ref: r.rxId };
-      steps.push({ key: "rx", state: "open", text: `${r.drugName}: ${r.label.toLowerCase()}${r.detail ? ` (${r.detail})` : ""}`, fallback: r.state === "rejected" ? "Call the patient, then the new pharmacy" : "Call the pharmacy to ask if it arrived", fix, proof: r.proof ?? undefined });
-    } else if (waiting.length) steps.push({ key: "rx", state: "pending", text: `${waiting.length} waiting for pharmacy receipt`, proof: waiting[0].proof ?? undefined });
-    else steps.push({ key: "rx", state: "done", text: renew.length ? `${mine.length} confirmed by pharmacy receipt` : "No renewals this visit", proof: mine[0]?.proof ?? undefined });
+      const cancelProblem = r.state === "filled-after-cancel" || r.state === "cancel-sent";
+      const fix = cancelProblem ? undefined : r.state === "rejected" ? { action: "reroute" as const, label: "Send to another pharmacy", ref: r.rxId } : r.state === "no-receipt" ? { action: "resend" as const, label: "Resend and watch for receipt", ref: r.rxId } : { action: "openVisit" as const, label: "Sign and send", ref: r.rxId };
+      const fallback = cancelProblem ? "Call the old pharmacy and have them reverse or hold the fill, so the patient is not filled twice" : r.state === "rejected" ? "Call the patient, then the new pharmacy" : "Call the pharmacy to ask if it arrived";
+      steps.push({ key: "rx", state: "open", text: `${r.drugName}: ${r.label.toLowerCase()}${r.detail ? ` (${r.detail})` : ""}`, fallback, fix, proof: r.proof ?? undefined });
+    } else if (waiting.length) steps.push({ key: "rx", state: "pending", text: waiting.some((r) => r.state === "cancel-sent") ? "Waiting for the old pharmacy to confirm the cancel" : `${waiting.length} waiting for pharmacy receipt`, proof: waiting[0].proof ?? undefined });
+    else {
+      const confirmed = live.filter((r) => r.state === "at-pharmacy" || r.state === "dispensed");
+      steps.push({ key: "rx", state: "done", text: renew.length ? `${confirmed.length} confirmed by pharmacy receipt` : "No renewals this visit", proof: confirmed[0]?.proof ?? undefined });
+    }
 
     // follow-up
     if (!a.note) steps.push({ key: "followup", state: "pending", text: "Set at sign-off" });

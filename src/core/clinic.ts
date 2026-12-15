@@ -13,7 +13,7 @@ export interface PharmacyProfile {
   silentUntil?: string;
   /** ingredients this store returns an Error for */
   rejects?: { ingredient: string; code: string; detail: string }[];
-  /** minutes from Status to Verify (filled); omitted = not filled today */
+  /** minutes from Status to RxFill (filled); omitted = not filled today */
   fillMinutes?: number;
 }
 
@@ -75,6 +75,15 @@ export class Clinic {
       const receipts = events.filter((x) => x.type === "PharmacyReceipt" && x.messageId === e.messageId);
       const sentMs = Date.parse(e.at);
       const nowMs = Date.parse(this.now);
+      if (v.state === "cancel-sent") {
+        // The pharmacy answers a cancel request once it is reachable again.
+        const cancel = events.find((x) => x.type === "RxCanceled" && x.rxId === e.rxId)!;
+        const reachable = !prof.silentUntil || this.now >= prof.silentUntil;
+        if (reachable && nowMs >= Math.max(Date.parse(cancel.at), prof.silentUntil ? Date.parse(prof.silentUntil) : 0) + prof.ackMinutes * 60000)
+          this.run({ kind: "receipt", rxId: e.rxId, messageId: e.messageId, receipt: "CancelRxResponse", code: "000", detail: "Cancel approved, not filled" }, `pharmacy ${e.pharmacyNpi}`);
+        continue;
+      }
+      if (v.state === "filled-after-cancel") continue;
       if (prof.silentUntil && e.at < prof.silentUntil) continue;
       const ing = this.formulary.find((f) => f.clinical_drugs.some((c) => c.name === v.drugName))?.ingredient;
       const rej = prof.rejects?.find((r) => r.ingredient === ing);
@@ -86,7 +95,7 @@ export class Clinic {
           `pharmacy ${e.pharmacyNpi}`,
         );
       } else if (!rej && prof.fillMinutes !== undefined && receipts.length === 1 && receipts[0].type === "PharmacyReceipt" && receipts[0].kind === "Status" && nowMs >= Date.parse(receipts[0].at) + prof.fillMinutes * 60000) {
-        this.run({ kind: "receipt", rxId: e.rxId, messageId: e.messageId, receipt: "Verify", code: "000", detail: "Filled" }, `pharmacy ${e.pharmacyNpi}`);
+        this.run({ kind: "receipt", rxId: e.rxId, messageId: e.messageId, receipt: "RxFill", code: "000", detail: "Filled" }, `pharmacy ${e.pharmacyNpi}`);
       }
     }
   }

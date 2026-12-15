@@ -122,3 +122,15 @@ table.t td{padding:8px;border-bottom:1px solid var(--rule-soft);vertical-align:t
 .vrowb[aria-pressed=true] .who b{color:var(--ink)}
 .vrowb[aria-pressed=true] .who span{color:var(--ink-2)}
 .btn.sm{white-space:nowrap}
+.signoff{margin-top:12px;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.signoff h5{margin:0 0 4px;font-size:14px;font-weight:500}
+.signoff .renew{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px;font-size:14px}
+.signoff .safety{display:block;margin:8px 0;line-height:1.45}
+.signoff label{display:flex;gap:8px;align-items:flex-start}
+.signoff input[type=checkbox]{width:auto;height:auto;margin:3px 0 0;flex:none;display:inline-block}
+.signoff .act label{align-items:center}
+.signoff .renew li{margin:0;padding:0}
+.signoff label{margin:0;padding:0;line-height:1.4;font-size:14px}
+.signoff label > span,.signoff label{vertical-align:middle}
+.signoff input[type=checkbox]{margin:2px 0 0 !important;padding:0 !important;min-height:0 !important;box-shadow:none}
+.signoff .renew label{align-items:center}

@@ -63,9 +63,10 @@ describe("medication text on the RxNorm extract", () => {
   it("'bupropion XL 150' is one product", () => {
     expect(matchMedication("bupropion XL 150", formulary).status).toBe("unique");
   });
-  it("'lithium 300' needs a dose form", () => {
+  it("'lithium 300' needs a dose form (capsule or tablet)", () => {
     const m = matchMedication("lithium 300", formulary);
     expect(m.status).toBe("ambiguous");
+    expect(m.candidates).toHaveLength(2);
     expect(matchMedication("lithium 300 capsule", formulary).status).toBe("unique");
   });
   it("'sertraline 50' is one product", () => {
@@ -142,7 +143,7 @@ describe("rules", () => {
   it("a controlled medication cannot be renewed on this path", () => {
     const { clinic } = seedClinic();
     clinic.run({ kind: "startVisit", apptId: "p14-t" }, "patient");
-    expect(() => clinic.run({ kind: "signNote", apptId: "p14-t", text: "x", followUpWeeks: 4, renew: ["m14b"] })).toThrow(CommandError);
+    expect(() => clinic.run({ kind: "signNote", apptId: "p14-t", text: "x", followUpWeeks: 4, renew: ["m14b"], safetyAssessed: true })).toThrow(/Schedule/);
   });
   it("two visits cannot overlap on the clinician's calendar", () => {
     const { clinic } = seedClinic();
@@ -151,5 +152,52 @@ describe("rules", () => {
   it("an order without a resolved pharmacy is refused", () => {
     const { clinic } = seedClinic();
     expect(() => clinic.run({ kind: "orderRx", rxId: "z", apptId: "p05-t", medId: "m05a", quantity: 30, refills: 1 })).toThrow(/not resolved/);
+  });
+  it("a note cannot be signed after a self-harm answer without a documented safety assessment", () => {
+    const { clinic } = seedClinic();
+    clinic.run({ kind: "startVisit", apptId: "p14-t" }, "patient");
+    expect(() => clinic.run({ kind: "signNote", apptId: "p14-t", text: "x", followUpWeeks: 4, renew: [] })).toThrow(/safety assessment/);
+    clinic.run({ kind: "signNote", apptId: "p14-t", text: "x", followUpWeeks: 4, renew: [], safetyAssessed: true });
+  });
+  it("lithium is not renewed when the last level is over six months old", () => {
+    const { clinic } = seedClinic();
+    clinic.run({ kind: "issueLink", apptId: "p13-t", token: "t" }, "front desk");
+    clinic.run({ kind: "startVisit", apptId: "p13-t" }, "patient");
+    const lith = clinic.events.find((e) => e.type === "MedicationRecorded" && e.patientId === "p13" && /lithium/.test(e.name)) as { medId: string };
+    expect(() => clinic.run({ kind: "signNote", apptId: "p13-t", text: "x", followUpWeeks: 4, renew: [lith.medId] })).toThrow(/draw a level/);
+  });
+  it("a second send from the same screen is refused as stale", () => {
+    const { blocked } = seedClinic();
+    expect(blocked[0].reason).toMatch(/stale screen/);
+  });
+  it("a canceled prescription stays open until the old pharmacy confirms the cancel", () => {
+    const { clinic } = seedClinic();
+    const loops = () => careLoops(clinic.events, clinic.now, formulary, pharmacies, DAY);
+    const old = loops().find((l) => l.patient.patientId === "p03")!.rx[0];
+    clinic.run({ kind: "reroute", rxId: old.rxId, newRxId: "rx-r", npi: "1386659399", messageId: "m-r" });
+    let v = rxViews(clinic.events, clinic.now).find((r) => r.rxId === old.rxId)!;
+    expect(v.state).toBe("cancel-sent");
+    expect(loops().find((l) => l.patient.patientId === "p03")!.status).not.toBe("closed");
+    // the old pharmacy comes back online and fills it anyway: that is a duplicate fill, never "closed"
+    clinic.run({ kind: "receipt", rxId: old.rxId, messageId: `msg-${old.rxId}`, receipt: "RxFill", code: "000", detail: "Filled" }, "pharmacy");
+    v = rxViews(clinic.events, clinic.now).find((r) => r.rxId === old.rxId)!;
+    expect(v.state).toBe("filled-after-cancel");
+    clinic.advance(addMin(NOW, 60));
+    const step = loops().find((l) => l.patient.patientId === "p03")!.steps.find((s) => s.key === "rx")!;
+    expect(step.state).toBe("open");
+    expect(step.text).toMatch(/filled after it was canceled/);
+  });
+  it("the old pharmacy's cancel approval lets the rerouted loop close", () => {
+    const { clinic } = seedClinic();
+    const old = careLoops(clinic.events, clinic.now, formulary, pharmacies, DAY).find((l) => l.patient.patientId === "p03")!.rx[0];
+    clinic.run({ kind: "reroute", rxId: old.rxId, newRxId: "rx-r", npi: "1386659399", messageId: "m-r" });
+    clinic.advance(addMin(NOW, 30));
+    expect(rxViews(clinic.events, clinic.now).find((r) => r.rxId === old.rxId)!.state).toBe("canceled");
+    expect(careLoops(clinic.events, clinic.now, formulary, pharmacies, DAY).find((l) => l.patient.patientId === "p03")!.status).toBe("closed");
+  });
+  it("a filled prescription cannot be canceled from here", () => {
+    const { clinic } = seedClinic();
+    const filled = rxViews(clinic.events, clinic.now).find((r) => r.state === "dispensed")!;
+    expect(() => clinic.run({ kind: "cancelRx", rxId: filled.rxId, reason: "x" })).toThrow(/already filled/);
   });
 });

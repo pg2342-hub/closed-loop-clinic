@@ -67,6 +67,13 @@ export interface MedLine {
   flags: string[];
 }
 
+/** A supply that lasts until the follow-up: 30 days per fill, enough refills to reach the next visit. */
+export function supplyFor(sig: string, followUpWeeks: number): { quantity: number; refills: number } {
+  const s = sig.toLowerCase();
+  const perDay = /three times|\btid\b/.test(s) ? 3 : /twice|\bbid\b/.test(s) ? 2 : 1;
+  return { quantity: perDay * 30, refills: Math.max(0, Math.ceil((followUpWeeks * 7) / 30) - 1) };
+}
+
 /** Active medications for one patient, with the flags a clinician must see before renewing. */
 export function activeMedList(events: ClinicEvent[], patientId: string, formulary: FormularyDrug[], now: string): MedLine[] {
   const lines = new Map<string, MedLine>();

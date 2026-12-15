@@ -87,7 +87,7 @@ export function checkBrief(
   brief: Brief,
   chart: ClinicEvent[],
   pharmacies: Pharmacy[],
-  must: { patientId: string; key: string; label: string; anyOf: string[]; critical?: boolean }[],
+  must: { patientId: string; key: string; label: string; anyOf: string[]; allOf?: string[]; critical?: boolean }[],
 ): BriefCheck {
   const byId = new Map(chart.map((e) => [e.id, e]));
   const bullets: BulletCheck[] = brief.bullets.map((b) => {
@@ -105,7 +105,11 @@ export function checkBrief(
   const mine = must.filter((m) => m.patientId === brief.patientId);
   const covered = mine.map((m) => ({
     key: m.key, label: m.label, critical: !!m.critical,
-    ok: brief.bullets.some((b) => m.anyOf.some((w) => b.text.toLowerCase().includes(w.toLowerCase()))),
+    // one line has to carry the whole change: any of the phrasings, plus every required word
+    ok: brief.bullets.some((b) => {
+      const t = b.text.toLowerCase();
+      return m.anyOf.some((w) => t.includes(w.toLowerCase())) && (m.allOf ?? []).every((w) => t.includes(w.toLowerCase()));
+    }),
   }));
   const crit = mine.filter((m) => m.critical);
   const safetyFirst = crit.every((m) => {

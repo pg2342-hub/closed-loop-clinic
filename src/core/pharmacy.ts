@@ -84,7 +84,7 @@ export interface Resolution {
   tokens: string[];
 }
 
-const STOP = new Set(["the", "on", "at", "in", "by", "near", "pharmacy", "drug", "store", "my", "one", "off", "of", "and", "austin", "tx", "street", "st", "blvd", "rd", "road", "ave", "avenue", "dr", "drive"]);
+const STOP = new Set(["the", "on", "at", "in", "by", "near", "pharmacy", "drug", "store", "my", "one", "off", "of", "and", "tx", "street", "st", "blvd", "rd", "road", "ave", "avenue", "dr", "drive"]);
 
 /** Every word the patient typed (beyond the brand) must match the pharmacy; never pick the "closest" one. */
 export function resolvePharmacy(query: string, pharmacies: Pharmacy[]): Resolution {
@@ -109,7 +109,7 @@ export function resolvePharmacy(query: string, pharmacies: Pharmacy[]): Resoluti
     return tokens.every((t) => {
       if (t.startsWith("#")) return num === t.slice(1).replace(/^0+/, "");
       if (/^\d{5}$/.test(t)) return p.zip === t;
-      return new RegExp(`\\b${t.replace(/[^a-z0-9]/g, "")}`).test(hay);
+      return new RegExp(`\\b${t.replace(/[^a-z0-9]/g, "")}\\b`).test(hay);
     });
   });
   if (!brand && tokens.length === 0) return { status: "none", candidates: [], brand, tokens };

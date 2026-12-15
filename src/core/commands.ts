@@ -17,14 +17,14 @@ export type Command =
   | { kind: "linkFailed"; apptId: string; reason: string }
   | { kind: "startVisit"; apptId: string }
   | { kind: "endVisit"; apptId: string }
-  | { kind: "signNote"; apptId: string; text: string; followUpWeeks: number; renew: string[] }
+  | { kind: "signNote"; apptId: string; text: string; followUpWeeks: number; renew: string[]; safetyAssessed?: boolean }
   | { kind: "stopMed"; patientId: string; medId: string; reason: string }
   | { kind: "orderRx"; rxId: string; apptId: string; medId: string; quantity: number; refills: number }
   | { kind: "signRx"; rxId: string }
   | { kind: "transmitRx"; rxId: string; messageId: string; screenVersion: number }
   | { kind: "cancelRx"; rxId: string; reason: string }
   | { kind: "reroute"; rxId: string; newRxId: string; npi: string; messageId: string }
-  | { kind: "receipt"; rxId: string; messageId: string; receipt: "Status" | "Verify" | "Error"; code: string; detail: string };
+  | { kind: "receipt"; rxId: string; messageId: string; receipt: "Status" | "RxFill" | "Error" | "CancelRxResponse"; code: string; detail: string };
 
 export interface Ctx {
   now: string;
@@ -117,7 +117,12 @@ export function decide(events: ClinicEvent[], cmd: Command, ctx: Ctx): Decision 
       for (const id of cmd.renew) {
         const m = need(meds.find((x) => x.medId === id), `renewal ${id} is not an active medication`);
         if (m.schedule) throw new CommandError(`${m.ingredient} is Schedule ${m.schedule}; it cannot be renewed on this path`);
+        const lab = m.flags.find((f) => /lithium level/i.test(f));
+        if (lab) throw new CommandError(`${lab}: draw a level before renewing lithium`);
       }
+      const item9 = lastScore(events, a.patientId, "PHQ-9 item 9", ctx.now);
+      if (item9 && item9.value > 0 && !cmd.safetyAssessed)
+        throw new CommandError(`PHQ-9 item 9 was ${item9.value} on ${item9.at.slice(0, 10)}: document a safety assessment before signing`);
       return { drafts: [d({ type: "NoteSigned", apptId: cmd.apptId, patientId: a.patientId, by: CLINICIAN, text: cmd.text, followUpWeeks: cmd.followUpWeeks, renew: cmd.renew })], opts: {} };
     }
 
@@ -134,6 +139,8 @@ export function decide(events: ClinicEvent[], cmd: Command, ctx: Ctx): Decision 
       const meds = activeMedList(events, a.patientId, ctx.formulary, ctx.now);
       const m = need(meds.find((x) => x.medId === cmd.medId), "medication is not active");
       if (m.schedule) throw new CommandError(`${m.ingredient} is Schedule ${m.schedule}; not on this path`);
+      const lab = m.flags.find((f) => /lithium level/i.test(f));
+      if (lab) throw new CommandError(`${lab}: draw a level before renewing lithium`);
       if (m.flags.some((f) => f.startsWith("Duplicate"))) throw new CommandError(`${m.ingredient} is on the list twice; reconcile first`);
       if (rxViews(events, ctx.now).some((r) => r.apptId === cmd.apptId && r.medId === cmd.medId && r.state !== "canceled"))
         throw new CommandError("this visit already has a prescription for that medication");
@@ -151,6 +158,8 @@ export function decide(events: ClinicEvent[], cmd: Command, ctx: Ctx): Decision 
 
     case "transmitRx": {
       const r = need(rxViews(events, ctx.now).find((x) => x.rxId === cmd.rxId), "unknown prescription");
+      const at = streamVersion(events, `rx:${cmd.rxId}`);
+      if (cmd.screenVersion !== at) throw new CommandError(`stale screen: the prescription is at version ${at}, this click saw version ${cmd.screenVersion}`);
       if (!["signed", "no-receipt"].includes(r.state)) throw new CommandError(`cannot transmit from state ${r.state}`);
       // Two clicks from the same screen carry the same version: the second one is a no-op.
       return {
@@ -159,9 +168,12 @@ export function decide(events: ClinicEvent[], cmd: Command, ctx: Ctx): Decision 
       };
     }
 
-    case "cancelRx":
-      need(rxViews(events, ctx.now).find((x) => x.rxId === cmd.rxId), "unknown prescription");
+    case "cancelRx": {
+      const r = need(rxViews(events, ctx.now).find((x) => x.rxId === cmd.rxId), "unknown prescription");
+      if (r.state === "dispensed") throw new CommandError("already filled; call the pharmacy to reverse it");
+      if (r.state === "canceled" || r.state === "cancel-sent") throw new CommandError("already canceled");
       return { drafts: [d({ type: "RxCanceled", rxId: cmd.rxId, reason: cmd.reason })], opts: {} };
+    }
 
     case "reroute": {
       const r = need(rxViews(events, ctx.now).find((x) => x.rxId === cmd.rxId), "unknown prescription");
@@ -192,6 +204,13 @@ export function decide(events: ClinicEvent[], cmd: Command, ctx: Ctx): Decision 
 function rxcuiOf(events: ClinicEvent[], rxId: string): string {
   const e = events.find((x) => x.type === "RxOrdered" && x.rxId === rxId);
   return e && e.type === "RxOrdered" ? e.rxcui : "";
+}
+
+/** The newest score of one kind for a patient, at or before now. */
+export function lastScore(events: ClinicEvent[], patientId: string, kind: string, now: string): { value: number; at: string } | null {
+  let out: { value: number; at: string } | null = null;
+  for (const e of events) if (e.type === "Measurement" && e.patientId === patientId && e.kind === kind && e.at <= now) out = { value: e.value, at: e.at };
+  return out;
 }
 
 export function streamVersion(events: ClinicEvent[], stream: string): number {

@@ -57,7 +57,11 @@ export function useClinic() {
       }
       if (okText) setToast({ text: okText });
     } catch (e) {
+      // All or nothing: a refused step undoes the steps before it in the same click.
       setToast({ text: (e as Error).message, err: true });
+      if (done.length) setState(build(actions.current));
+      setVersion((v) => v + 1);
+      return;
     }
     actions.current.push(...done);
     save();

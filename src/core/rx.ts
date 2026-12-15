@@ -11,9 +11,11 @@ export type RxState =
   | "awaiting" // transmitted, no receipt yet, still inside the wait window
   | "no-receipt" // transmitted, no receipt past the wait window
   | "at-pharmacy" // pharmacy acknowledged (Status)
-  | "dispensed" // pharmacy confirmed fill (Verify)
+  | "dispensed" // pharmacy sent a fill notice (RxFill)
   | "rejected" // pharmacy returned Error
-  | "canceled";
+  | "cancel-sent" // canceled here after it was sent; waiting for the pharmacy's CancelRxResponse
+  | "filled-after-cancel" // the pharmacy filled it anyway
+  | "canceled"; // never reached a pharmacy, was refused there, or the pharmacy approved the cancel
 
 export interface RxView {
   rxId: string;
@@ -45,12 +47,15 @@ const LABEL: Record<RxState, string> = {
   "at-pharmacy": "At pharmacy",
   dispensed: "Filled",
   rejected: "Rejected by pharmacy",
+  "cancel-sent": "Cancel sent, pharmacy has not answered",
+  "filled-after-cancel": "Filled after it was canceled",
   canceled: "Canceled",
 };
 
 export function rxViews(events: ClinicEvent[], now: string): RxView[] {
   const out = new Map<string, RxView>();
   const lastTransmit = new Map<string, ClinicEvent>();
+  const canceledAt = new Map<string, string>();
   for (const e of events) {
     if (e.type === "RxOrdered") {
       out.set(e.rxId, {
@@ -72,14 +77,23 @@ export function rxViews(events: ClinicEvent[], now: string): RxView[] {
       case "PharmacyReceipt": {
         const t = lastTransmit.get(e.rxId);
         if (!t || ("messageId" in t && t.messageId !== e.messageId)) break; // receipt for an older message
+        if (v.state === "cancel-sent" || v.state === "filled-after-cancel") {
+          // After a cancel, only the pharmacy's answer moves the state: approved, or filled anyway.
+          if (e.kind === "CancelRxResponse" || e.kind === "Error") { v.state = "canceled"; v.proof = e.id; v.detail = e.detail; }
+          if (e.kind === "RxFill") { v.state = "filled-after-cancel"; v.proof = e.id; v.detail = "Pharmacy filled it after the cancel was sent"; }
+          break;
+        }
+        if (v.state === "canceled") break;
         v.proof = e.id;
         if (e.kind === "Status") v.state = v.state === "dispensed" ? "dispensed" : "at-pharmacy";
-        if (e.kind === "Verify") v.state = "dispensed";
+        if (e.kind === "RxFill") v.state = "dispensed";
         if (e.kind === "Error") { v.state = "rejected"; v.detail = `${e.code}: ${e.detail}`; }
         break;
       }
       case "RxCanceled":
-        v.state = "canceled"; v.proof = e.id; v.naiveLabel = "Canceled"; v.detail = e.reason; break;
+        // A prescription the pharmacy holds stays live there until the pharmacy approves the cancel.
+        v.state = v.transmits > 0 && v.state !== "rejected" ? "cancel-sent" : "canceled";
+        v.proof = e.id; v.naiveLabel = "Canceled"; v.detail = e.reason; canceledAt.set(e.rxId, e.at); break;
     }
   }
   for (const v of out.values()) {
@@ -93,8 +107,14 @@ export function rxViews(events: ClinicEvent[], now: string): RxView[] {
         v.detail = `Transmitted ${Math.max(0, Math.round(mins))} min ago.`;
       }
     }
+    let overdueCancel = false;
+    if (v.state === "cancel-sent") {
+      const mins = (Date.parse(now) - Date.parse(canceledAt.get(v.rxId)!)) / 60000;
+      overdueCancel = mins >= RECEIPT_WAIT_MIN;
+      v.detail = `Cancel sent ${Math.max(0, Math.round(mins))} min ago${overdueCancel ? "; no answer, so the pharmacy may still fill it" : ""}`;
+    }
     v.label = LABEL[v.state];
-    v.needsAction = v.state === "no-receipt" || v.state === "rejected" || v.state === "signed" || v.state === "draft";
+    v.needsAction = v.state === "no-receipt" || v.state === "rejected" || v.state === "signed" || v.state === "draft" || v.state === "filled-after-cancel" || overdueCancel;
   }
   return [...out.values()];
 }

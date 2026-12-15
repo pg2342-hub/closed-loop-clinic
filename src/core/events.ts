@@ -23,7 +23,7 @@ export type EventBody =
   | { type: "RxOrdered"; rxId: string; patientId: string; apptId: string; medId: string; rxcui: string; drugName: string; sig: string; quantity: number; refills: number; pharmacyNpi: string }
   | { type: "RxSigned"; rxId: string; by: string }
   | { type: "RxTransmitted"; rxId: string; messageId: string; pharmacyNpi: string }
-  | { type: "PharmacyReceipt"; rxId: string; messageId: string; kind: "Status" | "Verify" | "Error"; code: string; detail: string }
+  | { type: "PharmacyReceipt"; rxId: string; messageId: string; kind: "Status" | "RxFill" | "Error" | "CancelRxResponse"; code: string; detail: string }
   | { type: "RxCanceled"; rxId: string; reason: string }
   | { type: "TaskOpened"; taskId: string; patientId: string; apptId?: string; kind: string; text: string }
   | { type: "TaskClosed"; taskId: string; resolution: string };
