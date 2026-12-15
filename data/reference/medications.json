@@ -1,0 +1,1835 @@
+{
+ "source": "NLM RxNorm via RxNav REST (rxnav.nlm.nih.gov), clinical drugs (TTY=SCD)",
+ "fetched": "2026-12-15",
+ "drugs": [
+  {
+   "ingredient": "sertraline",
+   "ingredient_rxcui": "36437",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "312938",
+     "name": "sertraline 100 MG Oral Tablet"
+    },
+    {
+     "rxcui": "410584",
+     "name": "sertraline 150 MG Oral Capsule"
+    },
+    {
+     "rxcui": "794947",
+     "name": "sertraline 150 MG Oral Tablet"
+    },
+    {
+     "rxcui": "861064",
+     "name": "sertraline 20 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "251201",
+     "name": "sertraline 200 MG Oral Capsule"
+    },
+    {
+     "rxcui": "251200",
+     "name": "sertraline 200 MG Oral Tablet"
+    },
+    {
+     "rxcui": "312940",
+     "name": "sertraline 25 MG Oral Tablet"
+    },
+    {
+     "rxcui": "312941",
+     "name": "sertraline 50 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2755820",
+     "name": "sertraline 75 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "escitalopram",
+   "ingredient_rxcui": "321988",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "351285",
+     "name": "escitalopram 1 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "349332",
+     "name": "escitalopram 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2725159",
+     "name": "escitalopram 15 MG Oral Capsule"
+    },
+    {
+     "rxcui": "351250",
+     "name": "escitalopram 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "351249",
+     "name": "escitalopram 5 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "fluoxetine",
+   "ingredient_rxcui": "4493",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "2532159",
+     "name": "PMDD fluoxetine 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2532163",
+     "name": "PMDD fluoxetine 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "310384",
+     "name": "fluoxetine 10 MG Oral Capsule"
+    },
+    {
+     "rxcui": "313990",
+     "name": "fluoxetine 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "310385",
+     "name": "fluoxetine 20 MG Oral Capsule"
+    },
+    {
+     "rxcui": "248642",
+     "name": "fluoxetine 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "403970",
+     "name": "fluoxetine 25 MG / olanzapine 12 MG Oral Capsule"
+    },
+    {
+     "rxcui": "721787",
+     "name": "fluoxetine 25 MG / olanzapine 3 MG Oral Capsule"
+    },
+    {
+     "rxcui": "403969",
+     "name": "fluoxetine 25 MG / olanzapine 6 MG Oral Capsule"
+    },
+    {
+     "rxcui": "310386",
+     "name": "fluoxetine 4 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "313989",
+     "name": "fluoxetine 40 MG Oral Capsule"
+    },
+    {
+     "rxcui": "403971",
+     "name": "fluoxetine 50 MG / olanzapine 12 MG Oral Capsule"
+    },
+    {
+     "rxcui": "403972",
+     "name": "fluoxetine 50 MG / olanzapine 6 MG Oral Capsule"
+    },
+    {
+     "rxcui": "151260",
+     "name": "fluoxetine 60 MG Oral Capsule"
+    },
+    {
+     "rxcui": "1190110",
+     "name": "fluoxetine 60 MG Oral Tablet"
+    },
+    {
+     "rxcui": "313995",
+     "name": "fluoxetine 90 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "902714",
+     "name": "fluoxetine hydrochloride 16 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "902718",
+     "name": "fluoxetine hydrochloride 32 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "826103",
+     "name": "fluoxetine hydrochloride 64 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "826098",
+     "name": "fluoxetine hydrochloride 8 MG Chewable Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "citalopram",
+   "ingredient_rxcui": "2556",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "645289",
+     "name": "citalopram 10 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "283672",
+     "name": "citalopram 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "309313",
+     "name": "citalopram 2 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "645290",
+     "name": "citalopram 20 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "200371",
+     "name": "citalopram 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2591786",
+     "name": "citalopram 30 MG Oral Capsule"
+    },
+    {
+     "rxcui": "645291",
+     "name": "citalopram 40 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "309314",
+     "name": "citalopram 40 MG Oral Tablet"
+    },
+    {
+     "rxcui": "389202",
+     "name": "citalopram 40 MG/ML Oral Solution"
+    }
+   ]
+  },
+  {
+   "ingredient": "paroxetine",
+   "ingredient_rxcui": "32937",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "1738803",
+     "name": "24 HR paroxetine hydrochloride 12.5 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1738805",
+     "name": "24 HR paroxetine hydrochloride 25 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1738807",
+     "name": "24 HR paroxetine hydrochloride 37.5 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1738483",
+     "name": "paroxetine hydrochloride 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "312242",
+     "name": "paroxetine hydrochloride 2 MG/ML Oral Suspension"
+    },
+    {
+     "rxcui": "1738495",
+     "name": "paroxetine hydrochloride 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1738503",
+     "name": "paroxetine hydrochloride 30 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1738511",
+     "name": "paroxetine hydrochloride 40 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1738515",
+     "name": "paroxetine mesylate 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1738519",
+     "name": "paroxetine mesylate 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1738523",
+     "name": "paroxetine mesylate 30 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1738527",
+     "name": "paroxetine mesylate 40 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1430122",
+     "name": "paroxetine mesylate 7.5 MG Oral Capsule"
+    }
+   ]
+  },
+  {
+   "ingredient": "venlafaxine",
+   "ingredient_rxcui": "39786",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "411805",
+     "name": "24 HR venlafaxine 100 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "2605950",
+     "name": "24 HR venlafaxine 112.5 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "313581",
+     "name": "24 HR venlafaxine 150 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "808744",
+     "name": "24 HR venlafaxine 150 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "808748",
+     "name": "24 HR venlafaxine 225 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "313583",
+     "name": "24 HR venlafaxine 37.5 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "808751",
+     "name": "24 HR venlafaxine 37.5 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "313585",
+     "name": "24 HR venlafaxine 75 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "808753",
+     "name": "24 HR venlafaxine 75 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "313580",
+     "name": "venlafaxine 100 MG Oral Tablet"
+    },
+    {
+     "rxcui": "313582",
+     "name": "venlafaxine 25 MG Oral Tablet"
+    },
+    {
+     "rxcui": "313584",
+     "name": "venlafaxine 37.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "314277",
+     "name": "venlafaxine 50 MG Oral Tablet"
+    },
+    {
+     "rxcui": "313586",
+     "name": "venlafaxine 75 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "desvenlafaxine",
+   "ingredient_rxcui": "734064",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "790264",
+     "name": "24 HR desvenlafaxine 100 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "790288",
+     "name": "24 HR desvenlafaxine 50 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1874553",
+     "name": "24 HR desvenlafaxine succinate 100 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1607617",
+     "name": "24 HR desvenlafaxine succinate 25 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1874559",
+     "name": "24 HR desvenlafaxine succinate 50 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "803408",
+     "name": "desvenlafaxine 100 MG Oral Tablet"
+    },
+    {
+     "rxcui": "803409",
+     "name": "desvenlafaxine 50 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "duloxetine",
+   "ingredient_rxcui": "72625",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "2200168",
+     "name": "Sprinkle duloxetine 20 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "2200175",
+     "name": "Sprinkle duloxetine 30 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "2200178",
+     "name": "Sprinkle duloxetine 40 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "2200181",
+     "name": "Sprinkle duloxetine 60 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "2745869",
+     "name": "duloxetine 120 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "596926",
+     "name": "duloxetine 20 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "596930",
+     "name": "duloxetine 30 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "616402",
+     "name": "duloxetine 40 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "596934",
+     "name": "duloxetine 60 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "2745865",
+     "name": "duloxetine 80 MG Delayed Release Oral Capsule"
+    },
+    {
+     "rxcui": "2745867",
+     "name": "duloxetine 90 MG Delayed Release Oral Capsule"
+    }
+   ]
+  },
+  {
+   "ingredient": "bupropion",
+   "ingredient_rxcui": "42347",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "993503",
+     "name": "12 HR bupropion hydrochloride 100 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "993518",
+     "name": "12 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "993536",
+     "name": "12 HR bupropion hydrochloride 200 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1551468",
+     "name": "12 HR bupropion hydrochloride 90 MG / naltrexone hydrochloride 8 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "993550",
+     "name": "24 HR bupropion hydrobromide 174 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "993567",
+     "name": "24 HR bupropion hydrobromide 348 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "993681",
+     "name": "24 HR bupropion hydrobromide 522 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "993541",
+     "name": "24 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "993557",
+     "name": "24 HR bupropion hydrochloride 300 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1232585",
+     "name": "24 HR bupropion hydrochloride 450 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1801289",
+     "name": "Smoking Cessation 12 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "993687",
+     "name": "bupropion hydrochloride 100 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2741701",
+     "name": "bupropion hydrochloride 105 MG / dextromethorphan hydrobromide 30 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2611260",
+     "name": "bupropion hydrochloride 105 MG / dextromethorphan hydrobromide 45 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "993691",
+     "name": "bupropion hydrochloride 75 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "mirtazapine",
+   "ingredient_rxcui": "15996",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "2049251",
+     "name": "mirtazapine 0.02 MG/MG Topical Ointment"
+    },
+    {
+     "rxcui": "283406",
+     "name": "mirtazapine 15 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "311725",
+     "name": "mirtazapine 15 MG Oral Tablet"
+    },
+    {
+     "rxcui": "283407",
+     "name": "mirtazapine 30 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "314111",
+     "name": "mirtazapine 30 MG Oral Tablet"
+    },
+    {
+     "rxcui": "283485",
+     "name": "mirtazapine 45 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "311726",
+     "name": "mirtazapine 45 MG Oral Tablet"
+    },
+    {
+     "rxcui": "476809",
+     "name": "mirtazapine 7.5 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "trazodone",
+   "ingredient_rxcui": "10737",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "898697",
+     "name": "24 HR trazodone hydrochloride 150 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "898704",
+     "name": "24 HR trazodone hydrochloride 300 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "251494",
+     "name": "trazodone 75 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856381",
+     "name": "trazodone hydrochloride 10 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "856382",
+     "name": "trazodone hydrochloride 100 MG Oral Capsule"
+    },
+    {
+     "rxcui": "856373",
+     "name": "trazodone hydrochloride 100 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856364",
+     "name": "trazodone hydrochloride 150 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2751852",
+     "name": "trazodone hydrochloride 25 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856369",
+     "name": "trazodone hydrochloride 300 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856383",
+     "name": "trazodone hydrochloride 50 MG Oral Capsule"
+    },
+    {
+     "rxcui": "856377",
+     "name": "trazodone hydrochloride 50 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2751854",
+     "name": "trazodone hydrochloride 75 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "buspirone",
+   "ingredient_rxcui": "1827",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "2708991",
+     "name": "buspirone hydrochloride 10 MG Oral Capsule"
+    },
+    {
+     "rxcui": "866083",
+     "name": "buspirone hydrochloride 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2744292",
+     "name": "buspirone hydrochloride 12.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2708993",
+     "name": "buspirone hydrochloride 15 MG Oral Capsule"
+    },
+    {
+     "rxcui": "866018",
+     "name": "buspirone hydrochloride 15 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2744290",
+     "name": "buspirone hydrochloride 2.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "866090",
+     "name": "buspirone hydrochloride 30 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2747227",
+     "name": "buspirone hydrochloride 5 MG Oral Capsule"
+    },
+    {
+     "rxcui": "866094",
+     "name": "buspirone hydrochloride 5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2708994",
+     "name": "buspirone hydrochloride 7.5 MG Oral Capsule"
+    },
+    {
+     "rxcui": "866111",
+     "name": "buspirone hydrochloride 7.5 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "hydroxyzine",
+   "ingredient_rxcui": "5553",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "995270",
+     "name": "1 ML hydroxyzine hydrochloride 25 MG/ML Injection"
+    },
+    {
+     "rxcui": "1794554",
+     "name": "1 ML hydroxyzine hydrochloride 50 MG/ML Injection"
+    },
+    {
+     "rxcui": "1794552",
+     "name": "2 ML hydroxyzine hydrochloride 50 MG/ML Injection"
+    },
+    {
+     "rxcui": "995218",
+     "name": "hydroxyzine hydrochloride 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "995235",
+     "name": "hydroxyzine hydrochloride 100 MG Oral Tablet"
+    },
+    {
+     "rxcui": "995241",
+     "name": "hydroxyzine hydrochloride 2 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "995258",
+     "name": "hydroxyzine hydrochloride 25 MG Oral Tablet"
+    },
+    {
+     "rxcui": "995281",
+     "name": "hydroxyzine hydrochloride 50 MG Oral Tablet"
+    },
+    {
+     "rxcui": "995285",
+     "name": "hydroxyzine hydrochloride 50 MG/ML Injectable Solution"
+    },
+    {
+     "rxcui": "995232",
+     "name": "hydroxyzine pamoate 100 MG Oral Capsule"
+    },
+    {
+     "rxcui": "995253",
+     "name": "hydroxyzine pamoate 25 MG Oral Capsule"
+    },
+    {
+     "rxcui": "995274",
+     "name": "hydroxyzine pamoate 5 MG/ML Oral Suspension"
+    },
+    {
+     "rxcui": "995278",
+     "name": "hydroxyzine pamoate 50 MG Oral Capsule"
+    }
+   ]
+  },
+  {
+   "ingredient": "lamotrigine",
+   "ingredient_rxcui": "28439",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "850087",
+     "name": "24 HR lamotrigine 100 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "900156",
+     "name": "24 HR lamotrigine 200 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "900164",
+     "name": "24 HR lamotrigine 25 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1146690",
+     "name": "24 HR lamotrigine 250 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1098608",
+     "name": "24 HR lamotrigine 300 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "850091",
+     "name": "24 HR lamotrigine 50 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2724462",
+     "name": "lamotrigine 10 MG/ML Oral Suspension"
+    },
+    {
+     "rxcui": "103968",
+     "name": "lamotrigine 100 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "198427",
+     "name": "lamotrigine 100 MG Oral Tablet"
+    },
+    {
+     "rxcui": "198428",
+     "name": "lamotrigine 150 MG Oral Tablet"
+    },
+    {
+     "rxcui": "391875",
+     "name": "lamotrigine 2 MG Oral Tablet"
+    },
+    {
+     "rxcui": "349010",
+     "name": "lamotrigine 2 MG Tablet for Oral Suspension"
+    },
+    {
+     "rxcui": "252479",
+     "name": "lamotrigine 200 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "198429",
+     "name": "lamotrigine 200 MG Oral Tablet"
+    },
+    {
+     "rxcui": "198430",
+     "name": "lamotrigine 25 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "282401",
+     "name": "lamotrigine 25 MG Oral Tablet"
+    },
+    {
+     "rxcui": "311264",
+     "name": "lamotrigine 25 MG Tablet for Oral Suspension"
+    },
+    {
+     "rxcui": "249329",
+     "name": "lamotrigine 250 MG Oral Tablet"
+    },
+    {
+     "rxcui": "311265",
+     "name": "lamotrigine 5 MG Tablet for Oral Suspension"
+    },
+    {
+     "rxcui": "252478",
+     "name": "lamotrigine 50 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "199322",
+     "name": "lamotrigine 50 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "aripiprazole",
+   "ingredient_rxcui": "89013",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "672356",
+     "name": "1.3 ML aripiprazole 7.5 MG/ML Injection"
+    },
+    {
+     "rxcui": "1602163",
+     "name": "1.5 ML aripiprazole 200 MG/ML Prefilled Syringe"
+    },
+    {
+     "rxcui": "1602171",
+     "name": "2 ML aripiprazole 200 MG/ML Prefilled Syringe"
+    },
+    {
+     "rxcui": "2636637",
+     "name": "2.4 ML aripiprazole 300 MG/ML Prefilled Syringe"
+    },
+    {
+     "rxcui": "2636645",
+     "name": "3.2 ML aripiprazole 300 MG/ML Prefilled Syringe"
+    },
+    {
+     "rxcui": "1998451",
+     "name": "Sensor aripiprazole 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1998454",
+     "name": "Sensor aripiprazole 15 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1998456",
+     "name": "Sensor aripiprazole 2 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1998458",
+     "name": "Sensor aripiprazole 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1998460",
+     "name": "Sensor aripiprazole 30 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1998462",
+     "name": "Sensor aripiprazole 5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "485496",
+     "name": "aripiprazole 1 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "643019",
+     "name": "aripiprazole 10 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "2697168",
+     "name": "aripiprazole 10 MG Oral Film"
+    },
+    {
+     "rxcui": "349545",
+     "name": "aripiprazole 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "643022",
+     "name": "aripiprazole 15 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "349490",
+     "name": "aripiprazole 15 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2697158",
+     "name": "aripiprazole 2 MG Oral Film"
+    },
+    {
+     "rxcui": "602964",
+     "name": "aripiprazole 2 MG Oral Tablet"
+    },
+    {
+     "rxcui": "643027",
+     "name": "aripiprazole 20 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "349553",
+     "name": "aripiprazole 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "643058",
+     "name": "aripiprazole 30 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "349547",
+     "name": "aripiprazole 30 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1659816",
+     "name": "aripiprazole 300 MG Injection"
+    },
+    {
+     "rxcui": "1659812",
+     "name": "aripiprazole 400 MG Injection"
+    },
+    {
+     "rxcui": "2697165",
+     "name": "aripiprazole 5 MG Oral Film"
+    },
+    {
+     "rxcui": "402131",
+     "name": "aripiprazole 5 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "quetiapine",
+   "ingredient_rxcui": "51272",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "895670",
+     "name": "24 HR quetiapine 150 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "721791",
+     "name": "24 HR quetiapine 200 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "721794",
+     "name": "24 HR quetiapine 300 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "721796",
+     "name": "24 HR quetiapine 400 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "853201",
+     "name": "24 HR quetiapine 50 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "312743",
+     "name": "quetiapine 100 MG Oral Tablet"
+    },
+    {
+     "rxcui": "389201",
+     "name": "quetiapine 150 MG Oral Tablet"
+    },
+    {
+     "rxcui": "317174",
+     "name": "quetiapine 200 MG Oral Tablet"
+    },
+    {
+     "rxcui": "312744",
+     "name": "quetiapine 25 MG Oral Tablet"
+    },
+    {
+     "rxcui": "312745",
+     "name": "quetiapine 300 MG Oral Tablet"
+    },
+    {
+     "rxcui": "616483",
+     "name": "quetiapine 400 MG Oral Tablet"
+    },
+    {
+     "rxcui": "616487",
+     "name": "quetiapine 50 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "lithium carbonate",
+   "ingredient_rxcui": "42351",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "311355",
+     "name": "lithium carbonate 150 MG Oral Capsule"
+    },
+    {
+     "rxcui": "248306",
+     "name": "lithium carbonate 200 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "199324",
+     "name": "lithium carbonate 250 MG Oral Tablet"
+    },
+    {
+     "rxcui": "197891",
+     "name": "lithium carbonate 300 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "197889",
+     "name": "lithium carbonate 300 MG Oral Capsule"
+    },
+    {
+     "rxcui": "197890",
+     "name": "lithium carbonate 300 MG Oral Tablet"
+    },
+    {
+     "rxcui": "199762",
+     "name": "lithium carbonate 400 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "197892",
+     "name": "lithium carbonate 450 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "197893",
+     "name": "lithium carbonate 600 MG Oral Capsule"
+    }
+   ]
+  },
+  {
+   "ingredient": "prazosin",
+   "ingredient_rxcui": "8629",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "312481",
+     "name": "polythiazide 0.5 MG / prazosin 1 MG Oral Capsule"
+    },
+    {
+     "rxcui": "312482",
+     "name": "polythiazide 0.5 MG / prazosin 2 MG Oral Capsule"
+    },
+    {
+     "rxcui": "312483",
+     "name": "polythiazide 0.5 MG / prazosin 5 MG Oral Capsule"
+    },
+    {
+     "rxcui": "199796",
+     "name": "prazosin 0.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "312593",
+     "name": "prazosin 1 MG Oral Capsule"
+    },
+    {
+     "rxcui": "199797",
+     "name": "prazosin 1 MG Oral Tablet"
+    },
+    {
+     "rxcui": "312594",
+     "name": "prazosin 2 MG Oral Capsule"
+    },
+    {
+     "rxcui": "199798",
+     "name": "prazosin 2 MG Oral Tablet"
+    },
+    {
+     "rxcui": "431751",
+     "name": "prazosin 5 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "198141",
+     "name": "prazosin 5 MG Oral Capsule"
+    },
+    {
+     "rxcui": "199799",
+     "name": "prazosin 5 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "propranolol",
+   "ingredient_rxcui": "8787",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "856443",
+     "name": "1 ML propranolol hydrochloride 1 MG/ML Injection"
+    },
+    {
+     "rxcui": "856460",
+     "name": "24 HR propranolol hydrochloride 120 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "856481",
+     "name": "24 HR propranolol hydrochloride 160 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "856535",
+     "name": "24 HR propranolol hydrochloride 60 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "856569",
+     "name": "24 HR propranolol hydrochloride 80 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "856615",
+     "name": "bendroflumethiazide 2.5 MG / propranolol hydrochloride 80 MG Oral Capsule"
+    },
+    {
+     "rxcui": "856616",
+     "name": "bendroflumethiazide 5 MG / propranolol hydrochloride 160 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "856422",
+     "name": "hydrochlorothiazide 25 MG / propranolol hydrochloride 40 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856429",
+     "name": "hydrochlorothiazide 25 MG / propranolol hydrochloride 80 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856704",
+     "name": "propranolol hydrochloride 1 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "856448",
+     "name": "propranolol hydrochloride 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856703",
+     "name": "propranolol hydrochloride 10 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "856712",
+     "name": "propranolol hydrochloride 16 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "856713",
+     "name": "propranolol hydrochloride 160 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856719",
+     "name": "propranolol hydrochloride 2 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "856457",
+     "name": "propranolol hydrochloride 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856724",
+     "name": "propranolol hydrochloride 4 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "1495058",
+     "name": "propranolol hydrochloride 4.28 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "856519",
+     "name": "propranolol hydrochloride 40 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856556",
+     "name": "propranolol hydrochloride 60 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856733",
+     "name": "propranolol hydrochloride 8 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "856735",
+     "name": "propranolol hydrochloride 80 MG Oral Capsule"
+    },
+    {
+     "rxcui": "856578",
+     "name": "propranolol hydrochloride 80 MG Oral Tablet"
+    },
+    {
+     "rxcui": "856737",
+     "name": "propranolol hydrochloride 80 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "856739",
+     "name": "propranolol hydrochloride 90 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "vilazodone",
+   "ingredient_rxcui": "1086769",
+   "dea_schedule": null,
+   "clinical_drugs": [
+    {
+     "rxcui": "1086772",
+     "name": "vilazodone hydrochloride 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1086778",
+     "name": "vilazodone hydrochloride 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1086784",
+     "name": "vilazodone hydrochloride 40 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "alprazolam",
+   "ingredient_rxcui": "596",
+   "dea_schedule": "IV",
+   "clinical_drugs": [
+    {
+     "rxcui": "433798",
+     "name": "24 HR alprazolam 0.5 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "433800",
+     "name": "24 HR alprazolam 1 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "433799",
+     "name": "24 HR alprazolam 2 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "433801",
+     "name": "24 HR alprazolam 3 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "308049",
+     "name": "alprazolam 0.1 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "485413",
+     "name": "alprazolam 0.25 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "308047",
+     "name": "alprazolam 0.25 MG Oral Tablet"
+    },
+    {
+     "rxcui": "485415",
+     "name": "alprazolam 0.5 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "308048",
+     "name": "alprazolam 0.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "485414",
+     "name": "alprazolam 1 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "197321",
+     "name": "alprazolam 1 MG Oral Tablet"
+    },
+    {
+     "rxcui": "308050",
+     "name": "alprazolam 1 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "485416",
+     "name": "alprazolam 2 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "197322",
+     "name": "alprazolam 2 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "clonazepam",
+   "ingredient_rxcui": "2598",
+   "dea_schedule": "IV",
+   "clinical_drugs": [
+    {
+     "rxcui": "387007",
+     "name": "clonazepam 0.1 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "349194",
+     "name": "clonazepam 0.125 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "349195",
+     "name": "clonazepam 0.25 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "204892",
+     "name": "clonazepam 0.25 MG Oral Tablet"
+    },
+    {
+     "rxcui": "387008",
+     "name": "clonazepam 0.4 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "349198",
+     "name": "clonazepam 0.5 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "197527",
+     "name": "clonazepam 0.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "349196",
+     "name": "clonazepam 1 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "197528",
+     "name": "clonazepam 1 MG Oral Tablet"
+    },
+    {
+     "rxcui": "349197",
+     "name": "clonazepam 2 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "197529",
+     "name": "clonazepam 2 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "lorazepam",
+   "ingredient_rxcui": "6470",
+   "dea_schedule": "IV",
+   "clinical_drugs": [
+    {
+     "rxcui": "763028",
+     "name": "1 ML lorazepam 2 MG/ML Cartridge"
+    },
+    {
+     "rxcui": "1665188",
+     "name": "1 ML lorazepam 2 MG/ML Injection"
+    },
+    {
+     "rxcui": "1665326",
+     "name": "1 ML lorazepam 4 MG/ML Injection"
+    },
+    {
+     "rxcui": "2569564",
+     "name": "24 HR lorazepam 1 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "2594600",
+     "name": "24 HR lorazepam 1.5 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "2569573",
+     "name": "24 HR lorazepam 2 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "2569577",
+     "name": "24 HR lorazepam 3 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "197900",
+     "name": "lorazepam 0.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "197901",
+     "name": "lorazepam 1 MG Oral Tablet"
+    },
+    {
+     "rxcui": "197902",
+     "name": "lorazepam 2 MG Oral Tablet"
+    },
+    {
+     "rxcui": "238100",
+     "name": "lorazepam 2 MG/ML Injectable Solution"
+    },
+    {
+     "rxcui": "311376",
+     "name": "lorazepam 2 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "199275",
+     "name": "lorazepam 2.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "238101",
+     "name": "lorazepam 4 MG/ML Injectable Solution"
+    }
+   ]
+  },
+  {
+   "ingredient": "methylphenidate",
+   "ingredient_rxcui": "6901",
+   "dea_schedule": "II",
+   "clinical_drugs": [
+    {
+     "rxcui": "1091155",
+     "name": "24 HR methylphenidate hydrochloride 18 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1727443",
+     "name": "24 HR methylphenidate hydrochloride 20 MG Chewable Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1091170",
+     "name": "24 HR methylphenidate hydrochloride 27 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1734928",
+     "name": "24 HR methylphenidate hydrochloride 30 MG Chewable Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1091185",
+     "name": "24 HR methylphenidate hydrochloride 36 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1734951",
+     "name": "24 HR methylphenidate hydrochloride 40 MG Chewable Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2605798",
+     "name": "24 HR methylphenidate hydrochloride 45 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1312583",
+     "name": "24 HR methylphenidate hydrochloride 5 MG/ML Extended Release Suspension"
+    },
+    {
+     "rxcui": "1091210",
+     "name": "24 HR methylphenidate hydrochloride 54 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2605796",
+     "name": "24 HR methylphenidate hydrochloride 63 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1995461",
+     "name": "24 HR methylphenidate hydrochloride 72 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1806181",
+     "name": "30/70 Release 24 HR methylphenidate hydrochloride 10 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806187",
+     "name": "30/70 Release 24 HR methylphenidate hydrochloride 20 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806189",
+     "name": "30/70 Release 24 HR methylphenidate hydrochloride 30 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806191",
+     "name": "30/70 Release 24 HR methylphenidate hydrochloride 40 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806193",
+     "name": "30/70 Release 24 HR methylphenidate hydrochloride 50 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806197",
+     "name": "30/70 Release 24 HR methylphenidate hydrochloride 60 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806200",
+     "name": "40/60 Release 24 HR methylphenidate hydrochloride 10 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1648183",
+     "name": "40/60 Release 24 HR methylphenidate hydrochloride 15 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806202",
+     "name": "40/60 Release 24 HR methylphenidate hydrochloride 20 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806206",
+     "name": "40/60 Release 24 HR methylphenidate hydrochloride 30 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806210",
+     "name": "40/60 Release 24 HR methylphenidate hydrochloride 40 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806204",
+     "name": "40/60 Release 24 HR methylphenidate hydrochloride 50 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806208",
+     "name": "40/60 Release 24 HR methylphenidate hydrochloride 60 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806195",
+     "name": "50/50 Release 24 HR methylphenidate hydrochloride 10 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806177",
+     "name": "50/50 Release 24 HR methylphenidate hydrochloride 20 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806179",
+     "name": "50/50 Release 24 HR methylphenidate hydrochloride 30 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806183",
+     "name": "50/50 Release 24 HR methylphenidate hydrochloride 40 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1806185",
+     "name": "50/50 Release 24 HR methylphenidate hydrochloride 60 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1091145",
+     "name": "8 HR methylphenidate hydrochloride 10 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1091225",
+     "name": "8 HR methylphenidate hydrochloride 20 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "753436",
+     "name": "9 HR methylphenidate 1.11 MG/HR Transdermal System"
+    },
+    {
+     "rxcui": "753438",
+     "name": "9 HR methylphenidate 1.67 MG/HR Transdermal System"
+    },
+    {
+     "rxcui": "753440",
+     "name": "9 HR methylphenidate 2.22 MG/HR Transdermal System"
+    },
+    {
+     "rxcui": "753441",
+     "name": "9 HR methylphenidate 3.33 MG/HR Transdermal System"
+    },
+    {
+     "rxcui": "2001564",
+     "name": "BX Rating 24 HR methylphenidate hydrochloride 18 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2001565",
+     "name": "BX Rating 24 HR methylphenidate hydrochloride 27 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2001566",
+     "name": "BX Rating 24 HR methylphenidate hydrochloride 36 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2001568",
+     "name": "BX Rating 24 HR methylphenidate hydrochloride 54 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2168864",
+     "name": "Evening Dosing 24 HR methylphenidate hydrochloride 100 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "2168866",
+     "name": "Evening Dosing 24 HR methylphenidate hydrochloride 20 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "2168868",
+     "name": "Evening Dosing 24 HR methylphenidate hydrochloride 40 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "2168857",
+     "name": "Evening Dosing 24 HR methylphenidate hydrochloride 60 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "2168861",
+     "name": "Evening Dosing 24 HR methylphenidate hydrochloride 80 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1926840",
+     "name": "methylphenidate 17.3 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "1926849",
+     "name": "methylphenidate 25.9 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "1926853",
+     "name": "methylphenidate 8.6 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "1091341",
+     "name": "methylphenidate hydrochloride 1 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "1091152",
+     "name": "methylphenidate hydrochloride 10 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "1091150",
+     "name": "methylphenidate hydrochloride 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1091133",
+     "name": "methylphenidate hydrochloride 2 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "1091389",
+     "name": "methylphenidate hydrochloride 2.5 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "1091501",
+     "name": "methylphenidate hydrochloride 2.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1091392",
+     "name": "methylphenidate hydrochloride 20 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1091322",
+     "name": "methylphenidate hydrochloride 5 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "1091497",
+     "name": "methylphenidate hydrochloride 5 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "amphetamine",
+   "ingredient_rxcui": "725",
+   "dea_schedule": "II",
+   "clinical_drugs": [
+    {
+     "rxcui": "2585460",
+     "name": "24 HR amphetamine 10 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1739803",
+     "name": "24 HR amphetamine 12.5 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2585462",
+     "name": "24 HR amphetamine 15 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1739813",
+     "name": "24 HR amphetamine 15.7 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1739819",
+     "name": "24 HR amphetamine 18.8 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1720586",
+     "name": "24 HR amphetamine 2.5 MG/ML Extended Release Suspension"
+    },
+    {
+     "rxcui": "2585468",
+     "name": "24 HR amphetamine 20 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1739825",
+     "name": "24 HR amphetamine 3.1 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2585473",
+     "name": "24 HR amphetamine 5 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1739831",
+     "name": "24 HR amphetamine 6.3 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1739837",
+     "name": "24 HR amphetamine 9.4 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "861237",
+     "name": "24 HR amphetamine aspartate 1.25 MG / amphetamine sulfate 1.25 MG / dextroamphetamine saccharate 1.25 MG / dextroamphetamine sulfate 1.25 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "861221",
+     "name": "24 HR amphetamine aspartate 2.5 MG / amphetamine sulfate 2.5 MG / dextroamphetamine saccharate 2.5 MG / dextroamphetamine sulfate 2.5 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "861223",
+     "name": "24 HR amphetamine aspartate 3.75 MG / amphetamine sulfate 3.75 MG / dextroamphetamine saccharate 3.75 MG / dextroamphetamine sulfate 3.75 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "861225",
+     "name": "24 HR amphetamine aspartate 5 MG / amphetamine sulfate 5 MG / dextroamphetamine saccharate 5 MG / dextroamphetamine sulfate 5 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "861227",
+     "name": "24 HR amphetamine aspartate 6.25 MG / amphetamine sulfate 6.25 MG / dextroamphetamine saccharate 6.25 MG / dextroamphetamine sulfate 6.25 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "861232",
+     "name": "24 HR amphetamine aspartate 7.5 MG / amphetamine sulfate 7.5 MG / dextroamphetamine saccharate 7.5 MG / dextroamphetamine sulfate 7.5 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1927610",
+     "name": "3-Bead 24 HR amphetamine aspartate 12.5 MG / amphetamine sulfate 12.5 MG / dextroamphetamine saccharate 12.5 MG / dextroamphetamine sulfate 12.5 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1927630",
+     "name": "3-Bead 24 HR amphetamine aspartate 3.125 MG / amphetamine sulfate 3.125 MG / dextroamphetamine saccharate 3.125 MG / dextroamphetamine sulfate 3.125 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1927617",
+     "name": "3-Bead 24 HR amphetamine aspartate 6.25 MG / amphetamine sulfate 6.25 MG / dextroamphetamine saccharate 6.25 MG / dextroamphetamine sulfate 6.25 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1927637",
+     "name": "3-Bead 24 HR amphetamine aspartate 9.375 MG / amphetamine sulfate 9.375 MG / dextroamphetamine saccharate 9.375 MG / dextroamphetamine sulfate 9.375 MG Extended Release Oral Capsule"
+    },
+    {
+     "rxcui": "1945840",
+     "name": "amphetamine 1.25 MG/ML Extended Release Suspension"
+    },
+    {
+     "rxcui": "541878",
+     "name": "amphetamine aspartate 1.25 MG / amphetamine sulfate 1.25 MG / dextroamphetamine saccharate 1.25 MG / dextroamphetamine sulfate 1.25 MG Oral Tablet"
+    },
+    {
+     "rxcui": "1009145",
+     "name": "amphetamine aspartate 1.875 MG / amphetamine sulfate 1.875 MG / dextroamphetamine saccharate 1.875 MG / dextroamphetamine sulfate 1.875 MG Oral Tablet"
+    },
+    {
+     "rxcui": "541892",
+     "name": "amphetamine aspartate 2.5 MG / amphetamine sulfate 2.5 MG / dextroamphetamine saccharate 2.5 MG / dextroamphetamine sulfate 2.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "687043",
+     "name": "amphetamine aspartate 3.125 MG / amphetamine sulfate 3.125 MG / dextroamphetamine saccharate 3.125 MG / dextroamphetamine sulfate 3.125 MG Oral Tablet"
+    },
+    {
+     "rxcui": "577957",
+     "name": "amphetamine aspartate 3.75 MG / amphetamine sulfate 3.75 MG / dextroamphetamine saccharate 3.75 MG / dextroamphetamine sulfate 3.75 MG Oral Tablet"
+    },
+    {
+     "rxcui": "577961",
+     "name": "amphetamine aspartate 5 MG / amphetamine sulfate 5 MG / dextroamphetamine saccharate 5 MG / dextroamphetamine sulfate 5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "541363",
+     "name": "amphetamine aspartate 7.5 MG / amphetamine sulfate 7.5 MG / dextroamphetamine saccharate 7.5 MG / dextroamphetamine sulfate 7.5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2118896",
+     "name": "amphetamine sulfate 10 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "1600695",
+     "name": "amphetamine sulfate 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "2118898",
+     "name": "amphetamine sulfate 15 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "2118900",
+     "name": "amphetamine sulfate 20 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "2118895",
+     "name": "amphetamine sulfate 5 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "884655",
+     "name": "amphetamine sulfate 5 MG Oral Tablet"
+    }
+   ]
+  },
+  {
+   "ingredient": "lisdexamfetamine",
+   "ingredient_rxcui": "700810",
+   "dea_schedule": "II",
+   "clinical_drugs": [
+    {
+     "rxcui": "1871464",
+     "name": "lisdexamfetamine dimesylate 10 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "1593856",
+     "name": "lisdexamfetamine dimesylate 10 MG Oral Capsule"
+    },
+    {
+     "rxcui": "2726048",
+     "name": "lisdexamfetamine dimesylate 10 MG/ML Oral Solution"
+    },
+    {
+     "rxcui": "1871462",
+     "name": "lisdexamfetamine dimesylate 20 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "854830",
+     "name": "lisdexamfetamine dimesylate 20 MG Oral Capsule"
+    },
+    {
+     "rxcui": "1871460",
+     "name": "lisdexamfetamine dimesylate 30 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "854834",
+     "name": "lisdexamfetamine dimesylate 30 MG Oral Capsule"
+    },
+    {
+     "rxcui": "1871456",
+     "name": "lisdexamfetamine dimesylate 40 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "854838",
+     "name": "lisdexamfetamine dimesylate 40 MG Oral Capsule"
+    },
+    {
+     "rxcui": "1871468",
+     "name": "lisdexamfetamine dimesylate 50 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "854850",
+     "name": "lisdexamfetamine dimesylate 50 MG Oral Capsule"
+    },
+    {
+     "rxcui": "1871466",
+     "name": "lisdexamfetamine dimesylate 60 MG Chewable Tablet"
+    },
+    {
+     "rxcui": "854846",
+     "name": "lisdexamfetamine dimesylate 60 MG Oral Capsule"
+    },
+    {
+     "rxcui": "854842",
+     "name": "lisdexamfetamine dimesylate 70 MG Oral Capsule"
+    }
+   ]
+  },
+  {
+   "ingredient": "zolpidem",
+   "ingredient_rxcui": "39993",
+   "dea_schedule": "IV",
+   "clinical_drugs": [
+    {
+     "rxcui": "1232194",
+     "name": "zolpidem tartrate 1.75 MG Sublingual Tablet"
+    },
+    {
+     "rxcui": "854886",
+     "name": "zolpidem tartrate 10 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "854873",
+     "name": "zolpidem tartrate 10 MG Oral Tablet"
+    },
+    {
+     "rxcui": "836641",
+     "name": "zolpidem tartrate 10 MG Sublingual Tablet"
+    },
+    {
+     "rxcui": "854880",
+     "name": "zolpidem tartrate 12.5 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "1232202",
+     "name": "zolpidem tartrate 3.5 MG Sublingual Tablet"
+    },
+    {
+     "rxcui": "854885",
+     "name": "zolpidem tartrate 5 MG Disintegrating Oral Tablet"
+    },
+    {
+     "rxcui": "854876",
+     "name": "zolpidem tartrate 5 MG Oral Tablet"
+    },
+    {
+     "rxcui": "836647",
+     "name": "zolpidem tartrate 5 MG Sublingual Tablet"
+    },
+    {
+     "rxcui": "854894",
+     "name": "zolpidem tartrate 6.25 MG Extended Release Oral Tablet"
+    },
+    {
+     "rxcui": "2637353",
+     "name": "zolpidem tartrate 7.5 MG Oral Capsule"
+    }
+   ]
+  }
+ ]
+}
