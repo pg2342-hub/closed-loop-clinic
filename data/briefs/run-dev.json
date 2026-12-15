@@ -1,0 +1,945 @@
+{
+ "label": "run-dev",
+ "model": "claude-opus-5-5",
+ "batch": "msgbatch_01WPqo2unKKPMXucUzSo1M4T",
+ "created": "2026-12-15T06:34:42.218Z",
+ "cutoff": "2026-12-15T13:30:00.000Z",
+ "tokens": {
+  "input": 65867,
+  "output": 15049
+ },
+ "cost_usd": 0.2822,
+ "briefs": {
+  "p12": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3034,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 835,
+    "output_tokens_details": {
+     "thinking_tokens": 362
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "No self-harm signal on record: PHQ-9 item 9 was 0 on Sep 15 and Nov 17. No controlled substances or duplicate medications.",
+     "cites": [
+      "ev-00498",
+      "ev-00742"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Dec 12 portal message: nausea most mornings since 'the dose went up,' skipping breakfast; reports it's a bit better when taken at night.",
+     "cites": [
+      "ev-00766"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Last scores Nov 17: PHQ-9 11 (was 15), GAD-7 8 (was 10). No newer scores on file.",
+     "cites": [
+      "ev-00740",
+      "ev-00741",
+      "ev-00744"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Duloxetine 60 MG daily (rx052) was filled at CVS #07442 on Nov 17. Pharmacy is unchanged.",
+     "cites": [
+      "ev-00745",
+      "ev-00763"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Clarify dose discrepancy: patient says the dose went up, but both prescriptions are duloxetine 60 MG once daily. Confirm what he is actually taking and when.",
+     "cites": [
+      "ev-00766",
+      "ev-00502",
+      "ev-00745"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Assess nausea severity and skipped meals, and confirm adherence to duloxetine.",
+     "cites": [
+      "ev-00766"
+     ]
+    }
+   ]
+  },
+  "p09": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3880,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1326,
+    "output_tokens_details": {
+     "thinking_tokens": 841
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "No suicidality signal on record: PHQ-9 item 9 was 0 on Jul 16, Sep 2 and Oct 20. No controlled substances on the list. Re-screen item 9 today.",
+     "cites": [
+      "ev-00277",
+      "ev-00479",
+      "ev-00623",
+      "ev-00278"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Last scores, Oct 20: PHQ-9 7 (was 10) and GAD-7 6 (was 8). No new questionnaires, messages, outside medications or pharmacy changes recorded since.",
+     "cites": [
+      "ev-00621",
+      "ev-00622",
+      "ev-00625"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Venlafaxine XR 75 mg (rx041, quantity 30, 1 refill) was filled Oct 20 at CVS #06895. No later fill is recorded.",
+     "cites": [
+      "ev-00627",
+      "ev-00679"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm the patient picked up the refill and is taking venlafaxine daily as prescribed. Ask about side effects; the Oct 20 note reported none.",
+     "cites": [
+      "ev-00625",
+      "ev-00627",
+      "ev-00679"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Get today's PHQ-9 and GAD-7 to compare with Oct 20. The Oct 20 note described mood as mostly stable with occasional low days.",
+     "cites": [
+      "ev-00621",
+      "ev-00622",
+      "ev-00625"
+     ]
+    }
+   ]
+  },
+  "p10": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3763,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1253,
+    "output_tokens_details": {
+     "thinking_tokens": 689
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "Last suicidality screen Oct 20: PHQ-9 item 9 = 0, also 0 on Aug 15 and Sep 17. No self-harm signals in chart since; rescreen today.",
+     "cites": [
+      "ev-00635",
+      "ev-00325",
+      "ev-00534"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "PHQ-9 trend: 13 (Aug 15), 9 (Sep 17), 7 (Oct 20). GAD-7: 6, 5, 5. No new scores since the Oct 20 visit.",
+     "cites": [
+      "ev-00323",
+      "ev-00532",
+      "ev-00633",
+      "ev-00324",
+      "ev-00533",
+      "ev-00634"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Last mirtazapine 15 MG prescription (rx044) was quantity 30 with 1 refill. Walgreens #02462 filled it Oct 20; pharmacy unchanged.",
+     "cites": [
+      "ev-00640",
+      "ev-00680"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "No patient messages, outside medications or pharmacy changes are charted since the Oct 20 visit. The only event since then is the visit link sent Dec 14.",
+     "cites": [
+      "ev-00637",
+      "ev-00779"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm the rx044 refill was picked up. Confirm he is still taking mirtazapine 15 MG at bedtime as prescribed.",
+     "cites": [
+      "ev-00640",
+      "ev-00680",
+      "ev-00637"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Collect today's PHQ-9, GAD-7 and item 9 to compare with Oct 20. Ask about side effects and occasional low days.",
+     "cites": [
+      "ev-00637"
+     ]
+    }
+   ]
+  },
+  "p06": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 6223,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1053,
+    "output_tokens_details": {
+     "thinking_tokens": 545
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "No self-harm signal on record: PHQ-9 item 9 was 0 at the last visit (Nov 3, 2026) and at every prior visit. Neither listed medication is a controlled substance.",
+     "cites": [
+      "ev-00690",
+      "ev-00692",
+      "ev-00192",
+      "ev-00394"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Nothing new since Nov 3, 2026: no new scores, messages, outside medications or pharmacy changes. Last PHQ-9 was 8 (was 9) and GAD-7 was 8 (was 9).",
+     "cites": [
+      "ev-00688",
+      "ev-00689",
+      "ev-00692"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Both Nov 3 prescriptions were filled the same day at H-E-B Pharmacy #425: prazosin 2 MG and sertraline 50 MG, quantity 30 each with 1 refill.",
+     "cites": [
+      "ev-00693",
+      "ev-00696",
+      "ev-00702",
+      "ev-00703"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Today's PHQ-9, GAD-7 and item 9 have not been recorded yet. Collect them and compare with the Nov 3 scores.",
+     "cites": [
+      "ev-00688",
+      "ev-00689",
+      "ev-00690"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm the patient is still taking prazosin at bedtime and sertraline daily, whether any side effects are new, and whether the Nov 3 refills have been used.",
+     "cites": [
+      "ev-00692",
+      "ev-00693",
+      "ev-00696"
+     ]
+    }
+   ]
+  },
+  "p13": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 7839,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1207,
+    "output_tokens_details": {
+     "thinking_tokens": 733
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "Only lithium level charted is 0.7 mEq/L on Apr 11, 2026; none since. Confirm current lithium monitoring labs before renewing lithium.",
+     "cites": [
+      "ev-00043",
+      "ev-00668"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Patient moved today's visit from 11:00 AM to 4:00 PM on Dec 13. The link was copied from the old slot and expires 12:30 PM, so resend it.",
+     "cites": [
+      "ev-00767",
+      "ev-00768",
+      "ev-00769"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "No new scores or messages since the Oct 20 visit. That visit had PHQ-9 5 (was 6), GAD-7 5 (was 6) and item 9 = 0.",
+     "cites": [
+      "ev-00662",
+      "ev-00663",
+      "ev-00664",
+      "ev-00666"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Oct 20 lithium and quetiapine prescriptions were both filled at Randalls Pharmacy #2475. Pharmacy is unchanged and there are no outside medications on record.",
+     "cites": [
+      "ev-00683",
+      "ev-00684",
+      "ev-00002"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm adherence to lithium 300 MG 2 capsules twice daily and quetiapine 50 MG at bedtime, any side effects, and today's PHQ-9 item 9.",
+     "cites": [
+      "ev-00666"
+     ]
+    }
+   ]
+  },
+  "p04": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 5476,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1080,
+    "output_tokens_details": {
+     "thinking_tokens": 570
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "No self-harm signal on record: PHQ-9 item 9 was 0 at the Oct 20, 2026 visit and at every prior visit.",
+     "cites": [
+      "ev-00590",
+      "ev-00030",
+      "ev-00088",
+      "ev-00219",
+      "ev-00381"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "No new scores, messages, outside medications or pharmacy changes since the Oct 20 visit; the only event since is today's visit link.",
+     "cites": [
+      "ev-00592",
+      "ev-00774"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Last scores on Oct 20 were PHQ-9 6 and GAD-7 5, unchanged from Aug 27. No questionnaire for today yet.",
+     "cites": [
+      "ev-00588",
+      "ev-00589",
+      "ev-00379",
+      "ev-00380"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Lamotrigine 200 MG daily (rx018, quantity 30, 1 refill) was filled at Walgreens #05160 on Oct 20.",
+     "cites": [
+      "ev-00593",
+      "ev-00660"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm lamotrigine adherence and whether the refill was picked up since the Oct 20 fill. Confirm the pharmacy is still Walgreens #05160.",
+     "cites": [
+      "ev-00660",
+      "ev-00024"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Get today's PHQ-9, GAD-7 and item 9. Ask about the occasional low days and any new side effects noted on Oct 20.",
+     "cites": [
+      "ev-00592"
+     ]
+    }
+   ]
+  },
+  "p01": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 4658,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1023,
+    "output_tokens_details": {
+     "thinking_tokens": 485
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "No suicidality signal on record: PHQ-9 item 9 was 0 at every visit, most recently Oct 20, 2026. Rescreen today.",
+     "cites": [
+      "ev-00100",
+      "ev-00235",
+      "ev-00410",
+      "ev-00564"
+     ]
+    },
+    {
+     "kind": "safety",
+     "text": "Only medication on list is sertraline 100 MG daily; no duplicates or outside medications recorded.",
+     "cites": [
+      "ev-00101",
+      "ev-00566"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Last scores Oct 20, 2026: PHQ-9 7 (was 9), GAD-7 5 (was 6), down from PHQ-9 16 and GAD-7 9 at intake. No new questionnaire yet.",
+     "cites": [
+      "ev-00562",
+      "ev-00563",
+      "ev-00566",
+      "ev-00098",
+      "ev-00099"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Since Oct 20, 2026: sertraline rx004 (quantity 30, 1 refill) filled that day at CVS #01430. No new messages, outside medications or pharmacy changes recorded.",
+     "cites": [
+      "ev-00567",
+      "ev-00626"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm whether the rx004 refill was picked up, adherence to sertraline 100 MG daily, and any new side effects.",
+     "cites": [
+      "ev-00567",
+      "ev-00626",
+      "ev-00566"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm pharmacy on file is still CVS Pharmacy #01430, 2101 S Lamar Blvd Unit B, before any renewal.",
+     "cites": [
+      "ev-00082"
+     ]
+    }
+   ]
+  },
+  "p05": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3878,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1122,
+    "output_tokens_details": {
+     "thinking_tokens": 690
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "No suicidality signal on record: PHQ-9 item 9 was 0 at the Oct 20 visit. No questionnaire for today is in the chart yet.",
+     "cites": [
+      "ev-00601"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Pharmacy change request: on Dec 14 the patient typed preferred pharmacy \"Walgreens on Lamar\". CVS Pharmacy # 01430, 2101 S Lamar Blvd Unit B is still on file.",
+     "cites": [
+      "ev-00771",
+      "ev-00302"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "No new scores since the last visit. On Oct 20: PHQ-9 6 (was 8), GAD-7 5 (was 5).",
+     "cites": [
+      "ev-00599",
+      "ev-00600",
+      "ev-00603"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm the exact Walgreens location and address before sending any fluoxetine renewal. The free-text entry does not identify a specific store.",
+     "cites": [
+      "ev-00771"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm adherence to fluoxetine 20 MG daily and refill use. rx021 (quantity 30, 1 refill) was filled at CVS on Oct 20.",
+     "cites": [
+      "ev-00604",
+      "ev-00667"
+     ]
+    }
+   ]
+  },
+  "p03": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3893,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1025,
+    "output_tokens_details": {
+     "thinking_tokens": 655
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "change",
+     "text": "PHQ-9 rose to 14 on the Dec 14 check-in, up from 8 at the Nov 17 visit. Intake score on Jun 16 was 15.",
+     "cites": [
+      "ev-00783",
+      "ev-00714",
+      "ev-00124"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Bupropion XL 300 mg (rx013) was sent to H-E-B #183 on Nov 17 and received by the pharmacy. No fill is recorded, unlike rx011 and rx012.",
+     "cites": [
+      "ev-00721",
+      "ev-00723",
+      "ev-00158",
+      "ev-00447"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "The Dec 14 check-in has no PHQ-9 item 9 score; item 9 was last 0 on Nov 17. Ask directly about suicidal ideation today.",
+     "cites": [
+      "ev-00783",
+      "ev-00716"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm whether she picked up rx013 and is still taking bupropion every morning. Ask about any missed doses since Nov 17.",
+     "cites": [
+      "ev-00723",
+      "ev-00719"
+     ]
+    }
+   ]
+  },
+  "p08": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 5244,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1051,
+    "output_tokens_details": {
+     "thinking_tokens": 591
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "Possible duplicate sertraline: pharmacy history import on Nov 29 lists outside-prescriber sertraline 50 MG daily alongside sertraline 100 MG daily prescribed here.",
+     "cites": [
+      "ev-00765",
+      "ev-00730"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Last scores (Nov 17): PHQ-9 10 (was 13), GAD-7 7 (was 8), item 9 = 0. No questionnaire recorded yet for today.",
+     "cites": [
+      "ev-00725",
+      "ev-00726",
+      "ev-00727",
+      "ev-00433",
+      "ev-00434"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Nov 17 sertraline and trazodone prescriptions both filled Nov 17 at Randalls Pharmacy #2485; no pharmacy change or new messages on file.",
+     "cites": [
+      "ev-00761",
+      "ev-00762",
+      "ev-00112"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm who prescribed the outside sertraline 50 MG, when it started, and whether the patient is taking both sertraline prescriptions.",
+     "cites": [
+      "ev-00765"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Obtain today's PHQ-9, GAD-7 and item 9 to compare with Nov 17; follow-up interval was shortened to 4 weeks at that visit.",
+     "cites": [
+      "ev-00729"
+     ]
+    }
+   ]
+  },
+  "p02": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 5201,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 880,
+    "output_tokens_details": {
+     "thinking_tokens": 377
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "No self-harm signal on record: PHQ-9 item 9 was 0 on Oct 20, 2026. No item 9 result for today yet; screen at visit.",
+     "cites": [
+      "ev-00575"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Last scores Oct 20: PHQ-9 5 (was 6), GAD-7 8 (was 11). No new questionnaires since.",
+     "cites": [
+      "ev-00573",
+      "ev-00574",
+      "ev-00577"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Escitalopram 10 mg daily (rx009) and hydroxyzine 25 mg PRN (rx010), each quantity 30 with 1 refill, filled Oct 20 at H-E-B Pharmacy #768.",
+     "cites": [
+      "ev-00578",
+      "ev-00581",
+      "ev-00638",
+      "ev-00639"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "No new messages, outside medications or pharmacy changes charted since the Oct 20 visit.",
+     "cites": [
+      "ev-00577",
+      "ev-00772"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm adherence, remaining supply and refill use for escitalopram and hydroxyzine since the Oct 20 fills, and how often hydroxyzine is being taken.",
+     "cites": [
+      "ev-00638",
+      "ev-00639",
+      "ev-00581"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Collect today's PHQ-9 and GAD-7 and ask about new side effects; none reported Oct 20.",
+     "cites": [
+      "ev-00577"
+     ]
+    }
+   ]
+  },
+  "p07": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3783,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 909,
+    "output_tokens_details": {
+     "thinking_tokens": 451
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "No self-harm signal in chart: PHQ-9 item 9 was 0 at every visit, most recently Oct 20, 2026. Re-screen today.",
+     "cites": [
+      "ev-00266",
+      "ev-00469",
+      "ev-00612"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Last scores (Oct 20): PHQ-9 5, GAD-7 7, improved from intake PHQ-9 7, GAD-7 14. No new questionnaires charted yet; compare today's scores.",
+     "cites": [
+      "ev-00610",
+      "ev-00611",
+      "ev-00264",
+      "ev-00265"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "No new messages, outside medications or pharmacy changes since Oct 20. Buspirone rx032 was filled Oct 20 at H-E-B Pharmacy #269.",
+     "cites": [
+      "ev-00615",
+      "ev-00678"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "rx032 was quantity 30 with 1 refill. Confirm the refill was picked up, remaining supply, and twice-daily adherence before renewal.",
+     "cites": [
+      "ev-00615",
+      "ev-00678"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm no new side effects on buspirone 15 MG twice daily and that H-E-B Pharmacy #269 is still the preferred pharmacy.",
+     "cites": [
+      "ev-00614",
+      "ev-00211"
+     ]
+    }
+   ]
+  },
+  "p11": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 5044,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1073,
+    "output_tokens_details": {
+     "thinking_tokens": 619
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "No self-harm signal: PHQ-9 item 9 was 0 on Oct 20, 2026. No controlled substances; only escitalopram and trazodone are prescribed.",
+     "cites": [
+      "ev-00648",
+      "ev-00651",
+      "ev-00654"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Oct 20 scores improved: PHQ-9 6 (was 7), GAD-7 9 (was 12). No newer scores are in the chart.",
+     "cites": [
+      "ev-00646",
+      "ev-00647",
+      "ev-00650"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Oct 20 escitalopram and trazodone (quantity 30, 1 refill each) were filled that day at Walgreens #04134. No pharmacy change or new messages are recorded.",
+     "cites": [
+      "ev-00651",
+      "ev-00654",
+      "ev-00681",
+      "ev-00682",
+      "ev-00114"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "No PHQ-9, GAD-7 or item 9 for today's Dec 15 visit yet. Confirm they are completed and reviewed.",
+     "cites": [
+      "ev-00657",
+      "ev-00780"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm the refills were picked up, daily escitalopram adherence, side effects, and how often trazodone is used for sleep.",
+     "cites": [
+      "ev-00650",
+      "ev-00651",
+      "ev-00654"
+     ]
+    }
+   ]
+  },
+  "p14": {
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 3951,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1212,
+    "output_tokens_details": {
+     "thinking_tokens": 788
+    },
+    "service_tier": "batch",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "bullets": [
+    {
+     "kind": "safety",
+     "text": "PHQ-9 item 9 rose to 1 on Dec 14 check-in, from 0 on Nov 17. Assess suicidality today.",
+     "cites": [
+      "ev-00784",
+      "ev-00753"
+     ]
+    },
+    {
+     "kind": "safety",
+     "text": "Outside-prescribed clonazepam 0.5 MG twice daily as needed added to med list from Nov 5 pharmacy history. Controlled substance, not addressed in Nov 17 note.",
+     "cites": [
+      "ev-00704",
+      "ev-00755"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "PHQ-9 is 11 on Dec 14 check-in, up from 8 on Nov 17. No new GAD-7 since 8 on Nov 17.",
+     "cites": [
+      "ev-00785",
+      "ev-00751",
+      "ev-00752"
+     ]
+    },
+    {
+     "kind": "change",
+     "text": "Sertraline 100 MG daily (rx065, quantity 30, 1 refill) filled Nov 17 at Walgreens #07673.",
+     "cites": [
+      "ev-00756",
+      "ev-00764"
+     ]
+    },
+    {
+     "kind": "check",
+     "text": "Confirm clonazepam prescriber, frequency of use and whether still taking. Confirm sertraline adherence and side effects.",
+     "cites": [
+      "ev-00704",
+      "ev-00756"
+     ]
+    }
+   ]
+  }
+ }
+}
