@@ -111,7 +111,7 @@ export default function ClinicApp() {
         <aside className="side" aria-label="About this build">
           <nav aria-label="On this page"><a href="#day-h">The clinic day</a><a href="#sent">What sent means</a><a href="#pharmacies">Pharmacy names</a><a href="#meds">Medication text</a><a href="#briefs">Pre-visit briefs</a><a href="#log">The event log</a></nav>
           <div><h3>Data</h3><p>Patients, notes, scores and messages are synthetic and invented. Pharmacies are real records from the {referenceMeta.pharmacies.source} (pulled {referenceMeta.pharmacies.fetched}). Drugs are real {referenceMeta.medications.source} entries. Pharmacy replies are simulated on the clock. Briefs are written by Claude and checked in code.</p></div>
-          <div><h3>Run it yourself</h3><p>Node 22. The demo runs in your browser; the app also runs on Postgres.</p><pre>npm ci{"\n"}npm test{"\n"}npm run dev</pre></div>
+          <div><h3>Run it yourself</h3><p>Node 22. The demo runs in your browser. The same event store runs on Postgres, and its tests cover a double send arriving at once.</p><pre>npm ci{"\n"}npm test{"\n"}npm run dev</pre></div>
           <div><a className="pill" href="https://github.com/pg2342-hub/closed-loop-clinic">Code on GitHub</a></div>
         </aside>
       </div>
