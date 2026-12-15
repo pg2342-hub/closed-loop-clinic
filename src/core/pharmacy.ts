@@ -68,8 +68,9 @@ const DIRS = /\b(N|S|E|W|NORTH|SOUTH|EAST|WEST|NE|NW|SE|SW)\b/g;
 export function streetName(address1: string): string {
   return address1
     .toUpperCase()
+    .replace(/\b(UNIT|STE|SUITE|BLDG|BUILDING|SPC|APT)\b.*$/, " ") // unit and suite go, they are not the street
     .replace(/[#.,]/g, " ")
-    .replace(/\b\d+[A-Z]?\b/g, " ")
+    .replace(/^\s*\d+[A-Z]?\b/, " ") // the house number; route numbers like "FM 620" stay
     .replace(SUFFIX, " ")
     .replace(DIRS, " ")
     .replace(/\s+/g, " ")
@@ -132,7 +133,7 @@ export function ambiguityReport(pharmacies: Pharmacy[]) {
     const b = brandOf(p);
     const street = streetName(p.address1);
     if (!b || !street) continue;
-    const phrase = `${b} on ${street.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}`;
+    const phrase = `${b} on ${street.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\b(Fm|Rm|Us|Ih)\b/g, (m) => m.toUpperCase())}`;
     if (!phrases.has(phrase)) phrases.set(phrase, new Set());
   }
   const rows: AmbiguityRow[] = [];

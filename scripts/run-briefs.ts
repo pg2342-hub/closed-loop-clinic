@@ -93,6 +93,16 @@ function check() {
     });
   }
   writeFileSync(join(DIR, "summary.json"), JSON.stringify({ cutoff: CUTOFF, runs: summary }, null, 1));
+  // The demo ships the first final run (or the newest run before finals exist), with its checks.
+  const ship = summary.find((s) => s.run === "run-final-1") ?? summary[summary.length - 1];
+  if (ship) {
+    const finals = summary.filter((s) => String(s.run).startsWith("run-final"));
+    const totals = (k: string) => finals.reduce((a, s) => a + Number(s[k]), 0);
+    writeFileSync(join(process.cwd(), "src", "data", "briefs.json"), JSON.stringify({
+      run: ship.run, cutoff: CUTOFF, model: MODEL, per: ship.per,
+      finals: finals.length ? { runs: finals.length, patients: totals("patients"), patients_pass: totals("patients_pass"), bullets: totals("bullets"), bullets_supported: totals("bullets_supported"), must_total: totals("must_total"), must_covered: totals("must_covered"), cost_usd: Number(finals.reduce((a, s) => a + Number(s.cost_usd), 0).toFixed(3)) } : null,
+    }, null, 1));
+  }
   for (const s of summary) {
     const { per, ...rest } = s;
     console.log(JSON.stringify(rest));
