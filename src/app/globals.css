@@ -121,3 +121,4 @@ table.t td{padding:8px;border-bottom:1px solid var(--rule-soft);vertical-align:t
 .vrowb .n{white-space:nowrap}
 .vrowb[aria-pressed=true] .who b{color:var(--ink)}
 .vrowb[aria-pressed=true] .who span{color:var(--ink-2)}
+.btn.sm{white-space:nowrap}

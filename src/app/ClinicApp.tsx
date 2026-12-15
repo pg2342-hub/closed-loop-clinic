@@ -396,6 +396,7 @@ function BriefFindings() {
         <div className="stat"><b>{f.bullets_supported} of {f.bullets}</b><span>lines backed by their cited events, over {f.runs} full runs of {f.patients / f.runs} patients</span></div>
         <div className="stat"><b>{f.must_covered} of {f.must_total}</b><span>planted changes surfaced; {f.patients_pass} of {f.patients} briefs passed every check; ${f.cost_usd.toFixed(2)} for all {f.runs} runs</span></div>
       </div>
+      <p className="point">The {f.bullets - f.bullets_supported} lines that failed were true to the chart but cited the wrong events, mostly &ldquo;nothing new since the last visit&rdquo; lines that named that visit&apos;s date without citing it, or a store number that sat on the prescription rather than on the cited receipt. The NP screen shows the brief from the first run, with any failed check printed on its line, as it does for Andre Dupont.</p>
     </>
   );
 }
