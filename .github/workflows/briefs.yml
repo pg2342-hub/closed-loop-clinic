@@ -1,0 +1,39 @@
+name: Generate pre-visit briefs
+on:
+  workflow_dispatch:
+    inputs:
+      labels:
+        description: "Space-separated run labels, e.g. run-final-1 run-final-2 run-final-3"
+        required: true
+        default: "run-dev"
+permissions:
+  contents: write
+concurrency: briefs
+jobs:
+  briefs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the API key (status code only)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" https://api.anthropic.com/v1/models -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01")
+          echo "models endpoint: $code"; test "$code" = "200"
+      - name: Generate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: for l in ${{ github.event.inputs.labels }}; do npx tsx scripts/run-briefs.ts generate "$l"; done
+      - run: npx tsx scripts/run-briefs.ts check
+      - name: Commit
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add data/briefs
+          git diff --cached --quiet || git commit -m "Pre-visit briefs: ${{ github.event.inputs.labels }}"
+          git pull --rebase && git push

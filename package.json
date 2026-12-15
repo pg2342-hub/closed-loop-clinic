@@ -1,0 +1,32 @@
+{
+  "name": "closed-loop-clinic",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:demo": "DEMO_EXPORT=1 next build && node scripts/finish-demo.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "seed:report": "tsx scripts/day-report.ts",
+    "briefs": "tsx scripts/run-briefs.ts",
+    "pharmacy:ambiguity": "tsx scripts/pharmacy-ambiguity.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "next": "^15.5.29",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

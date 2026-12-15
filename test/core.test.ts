@@ -1,0 +1,155 @@
+import { describe, expect, it } from "vitest";
+import { MemoryStore, ConcurrencyError } from "../src/core/store";
+import { resolvePharmacy, ambiguityReport, streetName } from "../src/core/pharmacy";
+import { matchMedication } from "../src/core/meds";
+import { formulary, pharmacies } from "../src/core/reference";
+import { seedClinic, DAY, NOW } from "../src/core/seed";
+import { careLoops } from "../src/core/loop";
+import { rxViews } from "../src/core/rx";
+import { CommandError } from "../src/core/commands";
+import { addMin } from "../src/core/time";
+
+describe("event store", () => {
+  it("same idempotency key appends once", () => {
+    const s = new MemoryStore();
+    const d = { type: "PatientMessage" as const, patientId: "x", text: "hi", at: "2026-12-15T15:00:00.000Z", actor: "t" };
+    const a = s.appendSync([d], { idempotencyKey: "k1" });
+    const b = s.appendSync([d], { idempotencyKey: "k1" });
+    expect(b.duplicate).toBe(true);
+    expect(b.events[0].id).toBe(a.events[0].id);
+    expect(s.allSync()).toHaveLength(1);
+  });
+  it("rejects a stale stream version", () => {
+    const s = new MemoryStore();
+    const d = { type: "PatientMessage" as const, patientId: "x", text: "hi", at: "2026-12-15T15:00:00.000Z", actor: "t" };
+    s.appendSync([d]);
+    expect(() => s.appendSync([d], { expect: { stream: "patient:x", version: 0 } })).toThrow(ConcurrencyError);
+  });
+});
+
+describe("pharmacy resolution on the NPPES extract", () => {
+  it("'Walgreens on Lamar' matches three stores and is not guessed", () => {
+    const r = resolvePharmacy("Walgreens on Lamar", pharmacies);
+    expect(r.status).toBe("ambiguous");
+    expect(r.candidates.map((c) => c.npi).sort()).toEqual(["1386659399", "1700893708", "1912912924"]);
+  });
+  it("adding the store number makes it unique", () => {
+    const r = resolvePharmacy("walgreens #1933", pharmacies);
+    expect(r.status).toBe("unique");
+    expect(r.candidates[0].npi).toBe("1386659399");
+  });
+  it("a zip code narrows it", () => {
+    expect(resolvePharmacy("Walgreens Lamar 78752", pharmacies).status).toBe("unique");
+  });
+  it("unknown text resolves to nothing", () => {
+    expect(resolvePharmacy("the one by my house", pharmacies).status).toBe("none");
+  });
+  it("street names drop numbers, directions and suffixes", () => {
+    expect(streetName("11300 N LAMAR BLVD")).toBe("LAMAR");
+  });
+  it("ambiguity report counts phrases with more than one match", () => {
+    const rep = ambiguityReport(pharmacies);
+    expect(rep.ambiguousPhrases).toBeGreaterThan(0);
+    expect(rep.rows.find((r) => r.phrase === "Walgreens on Lamar")?.matches).toBe(3);
+  });
+});
+
+describe("medication text on the RxNorm extract", () => {
+  it("'bupropion 150 er' is ambiguous between 12 HR and 24 HR", () => {
+    const m = matchMedication("bupropion 150 er", formulary);
+    expect(m.status).toBe("ambiguous");
+    expect(m.candidates.map((c) => c.name)).toEqual(expect.arrayContaining(["12 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet", "24 HR bupropion hydrochloride 150 MG Extended Release Oral Tablet"]));
+  });
+  it("'bupropion XL 150' is one product", () => {
+    expect(matchMedication("bupropion XL 150", formulary).status).toBe("unique");
+  });
+  it("'lithium 300' needs a dose form", () => {
+    const m = matchMedication("lithium 300", formulary);
+    expect(m.status).toBe("ambiguous");
+    expect(matchMedication("lithium 300 capsule", formulary).status).toBe("unique");
+  });
+  it("'sertraline 50' is one product", () => {
+    const m = matchMedication("sertraline 50", formulary);
+    expect(m.status).toBe("unique");
+    expect(m.candidates[0].name).toBe("sertraline 50 MG Oral Tablet");
+  });
+});
+
+describe("the seeded clinic day", () => {
+  const { clinic, blocked } = seedClinic();
+  const loops = careLoops(clinic.events, NOW, formulary, pharmacies, DAY);
+  const by = (id: string) => loops.find((l) => l.patient.patientId === id)!;
+
+  it("has 14 visits and closes the clean ones", () => {
+    expect(loops).toHaveLength(14);
+    for (const id of ["p01", "p02", "p07", "p09"]) expect(by(id).status).toBe("closed");
+  });
+  it("never calls a prescription sent without a pharmacy receipt", () => {
+    for (const r of rxViews(clinic.events, NOW)) {
+      if (r.state === "at-pharmacy" || r.state === "dispensed") {
+        const proof = clinic.events.find((e) => e.id === r.proof)!;
+        expect(proof.type).toBe("PharmacyReceipt");
+      }
+    }
+    const p03 = by("p03").rx[0];
+    expect(p03.state).toBe("no-receipt");
+    expect(p03.naiveLabel).toBe("Sent");
+  });
+  it("holds a renewal when the pharmacy text matches more than one store", () => {
+    const s = by("p05").steps.find((x) => x.key === "rx")!;
+    expect(s.state).toBe("open");
+    expect(s.text).toContain("matches 3 pharmacies");
+  });
+  it("opens the follow-up step when nothing is booked", () => {
+    expect(by("p06").steps.find((x) => x.key === "followup")!.state).toBe("open");
+  });
+  it("flags a link that expires before the visit", () => {
+    expect(by("p13").steps.find((x) => x.key === "link")!.state).toBe("open");
+  });
+  it("blocks the double-clicked transmit", () => {
+    expect(blocked).toHaveLength(1);
+    const sends = clinic.events.filter((e) => e.type === "RxTransmitted" && e.rxId === blocked[0].rxId);
+    expect(sends).toHaveLength(1);
+  });
+
+  it("each open loop closes with its in-app fix", () => {
+    // p03: resend after the outage ended
+    let v = clinic.store.version("rx:" + by("p03").rx[0].rxId);
+    clinic.run({ kind: "transmitRx", rxId: by("p03").rx[0].rxId, messageId: "msg-resend", screenVersion: v });
+    // p04: reroute to a store that stocks it
+    const rej = by("p04").rx[0];
+    clinic.run({ kind: "reroute", rxId: rej.rxId, newRxId: "rx-new-p04", npi: "1386659399", messageId: "msg-reroute" });
+    // p05: pick one NPI, then order
+    clinic.run({ kind: "selectPharmacy", patientId: "p05", npi: "1912912924" }, "NP Rivera");
+    clinic.run({ kind: "orderRx", rxId: "rx-p05", apptId: "p05-t", medId: "m05a", quantity: 30, refills: 1 });
+    clinic.run({ kind: "signRx", rxId: "rx-p05" });
+    clinic.run({ kind: "transmitRx", rxId: "rx-p05", messageId: "msg-p05", screenVersion: clinic.store.version("rx:rx-p05") });
+    // p06: book the follow-up
+    clinic.run({ kind: "book", apptId: "p06-n", patientId: "p06", start: "2027-01-26T17:30:00.000Z", minutes: 30, visit: "follow-up", afterApptId: "p06-t" });
+    // p08: stop the outside duplicate
+    clinic.run({ kind: "stopMed", patientId: "p08", medId: "m08c", reason: "Duplicate of sertraline 100 mg; confirmed with patient" });
+    // p13: new link
+    clinic.run({ kind: "issueLink", apptId: "p13-t", token: "p13-new" }, "front desk");
+    clinic.advance(addMin(NOW, 30));
+    const after = careLoops(clinic.events, clinic.now, formulary, pharmacies, DAY);
+    const a = (id: string) => after.find((l) => l.patient.patientId === id)!;
+    for (const id of ["p03", "p04", "p05", "p06", "p08", "p10"]) expect(a(id).status, id).toBe("closed");
+    expect(a("p13").steps.find((x) => x.key === "link")!.state).toBe("done");
+  });
+});
+
+describe("rules", () => {
+  it("a controlled medication cannot be renewed on this path", () => {
+    const { clinic } = seedClinic();
+    clinic.run({ kind: "startVisit", apptId: "p14-t" }, "patient");
+    expect(() => clinic.run({ kind: "signNote", apptId: "p14-t", text: "x", followUpWeeks: 4, renew: ["m14b"] })).toThrow(CommandError);
+  });
+  it("two visits cannot overlap on the clinician's calendar", () => {
+    const { clinic } = seedClinic();
+    expect(() => clinic.run({ kind: "book", apptId: "x1", patientId: "p01", start: "2026-12-15T21:40:00.000Z", minutes: 30, visit: "follow-up" })).toThrow(/overlaps/);
+  });
+  it("an order without a resolved pharmacy is refused", () => {
+    const { clinic } = seedClinic();
+    expect(() => clinic.run({ kind: "orderRx", rxId: "z", apptId: "p05-t", medId: "m05a", quantity: 30, refills: 1 })).toThrow(/not resolved/);
+  });
+});
