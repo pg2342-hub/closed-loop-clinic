@@ -70,6 +70,7 @@ async function generate(label: string) {
 
 function check() {
   const ins = inputs();
+  mkdirSync(DIR, { recursive: true });
   const runs = readdirSync(DIR).filter((f) => /^run-.*\.json$/.test(f)).sort();
   const summary: Record<string, unknown>[] = [];
   for (const f of runs) {
